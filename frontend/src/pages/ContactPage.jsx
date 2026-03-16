@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { Instagram, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { INSTAGRAM_URL, WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/data/brand";
+import { HERO_IMAGES, INSTAGRAM_URL, WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/data/brand";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -16,6 +16,14 @@ export default function ContactPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="contact-page">
+      <section className="relative mb-10 overflow-hidden border border-[#E5E0D8]" data-testid="contact-hero-banner">
+        <img src={HERO_IMAGES[1]} alt="Palace courtyard" className="h-56 w-full object-cover object-center md:h-64" data-testid="contact-hero-image" />
+        <div className="absolute inset-0 bg-[#2d110f]/45" />
+        <div className="absolute inset-0 flex items-end p-6 md:p-8">
+          <p className="font-royal text-2xl italic text-[#FDFCF8]" data-testid="contact-hero-caption">A private consultation, tailored to your occasion.</p>
+        </div>
+      </section>
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2" data-testid="contact-layout-grid">
         <section className="space-y-4" data-testid="contact-info-section">
           <p className="text-xs uppercase tracking-[0.2em] text-[#1B5E6D]" data-testid="contact-kicker">Concierge Service</p>

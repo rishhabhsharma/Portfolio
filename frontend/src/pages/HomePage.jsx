@@ -4,12 +4,33 @@ import { Button } from "@/components/ui/button";
 import { fetchProducts } from "@/lib/api";
 import { ProductCard } from "@/components/product/ProductCard";
 import { DynastyMarquee } from "@/components/common/DynastyMarquee";
-import { BRAND_NAME, BRAND_TAGLINE, HERO_IMAGES, INSTAGRAM_URL, REFERENCE_FEED_IMAGES, WHATSAPP_LINK } from "@/data/brand";
+import {
+  BRAND_HERITAGE_LINE,
+  BRAND_NAME,
+  BRAND_QUOTE,
+  BRAND_TAGLINE,
+  HERO_IMAGES,
+  HERITAGE_BANNERS,
+  INSTAGRAM_URL,
+  REEL_EMBED_LINKS,
+  REFERENCE_FEED_IMAGES,
+  TEXTURE_IMAGES,
+  WHATSAPP_LINK,
+} from "@/data/brand";
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   const [featuredError, setFeaturedError] = useState("");
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const loadFeatured = async () => {
@@ -30,13 +51,19 @@ export default function HomePage() {
   return (
     <main className="bg-[#FDFCF8]" data-testid="home-page">
       <section className="relative h-[82vh] overflow-hidden border-b border-[#E5E0D8]" data-testid="hero-section">
-        <img src={HERO_IMAGES[0]} alt="ArcLoom royal heritage backdrop" className="absolute inset-0 h-full w-full object-cover object-center" data-testid="hero-image" />
+        <img
+          src={HERO_IMAGES[heroIndex]}
+          alt="ArcLoom royal heritage backdrop"
+          className="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700"
+          data-testid="hero-image"
+        />
         <div className="absolute inset-0 bg-[#1a0d0d]/45" />
+        <img src={TEXTURE_IMAGES[0]} alt="Silk texture overlay" className="texture-overlay" data-testid="hero-texture-overlay" />
         <div className="absolute inset-0 mx-auto flex w-full max-w-7xl items-center px-4 md:px-8">
           <div className="max-w-2xl space-y-6 text-[#FDFCF8] fade-in-up" data-testid="hero-content">
             <p className="text-sm uppercase tracking-[0.28em]">{BRAND_NAME} Couture</p>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl">{BRAND_TAGLINE}</h1>
-            <p className="max-w-lg text-sm md:text-base">History as the backdrop. Craft in focus. Designed for women who wear legacy with modern ease.</p>
+            <p className="max-w-xl text-sm md:text-base">{BRAND_QUOTE}. Designed for women who wear legacy with modern ease.</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/collections" data-testid="hero-view-collections-link">
                 <Button className="rounded-none bg-[#4A0404] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#FDFCF8] hover:bg-[#2A0202]">View Collections</Button>
@@ -47,9 +74,34 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2 md:left-8" data-testid="hero-slide-controls">
+          {HERO_IMAGES.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setHeroIndex(index)}
+              className={`h-1.5 w-8 border ${heroIndex === index ? "bg-[#C5A059] border-[#C5A059]" : "border-[#FDFCF8]/50 bg-[#FDFCF8]/20"}`}
+              data-testid={`hero-slide-dot-${index}`}
+            />
+          ))}
+        </div>
       </section>
 
       <DynastyMarquee />
+
+      <section className="relative mx-auto w-full max-w-7xl overflow-hidden border border-[#E5E0D8] bg-[#F4F1EA] px-6 py-14 md:mt-16 md:px-12" data-testid="heritage-manifesto-section">
+        <img src={TEXTURE_IMAGES[1]} alt="Embroidery texture" className="texture-overlay" data-testid="manifesto-texture-overlay" />
+        <p className="relative z-10 text-xs uppercase tracking-[0.24em] text-[#1B5E6D]" data-testid="heritage-manifesto-kicker">A Glittering Showcase</p>
+        <h2 className="relative z-10 mt-3 font-display text-4xl sm:text-5xl lg:text-6xl text-[#4A0404]" data-testid="heritage-manifesto-title">
+          The Opulence of Zardozi
+        </h2>
+        <p className="relative z-10 mt-4 max-w-4xl font-royal text-2xl italic text-[#4A0404]" data-testid="heritage-manifesto-quote">
+          “To delve into history, we need courage, patience, and purity of intention.”
+        </p>
+        <p className="relative z-10 mt-4 max-w-3xl text-sm text-[#5A5A5A]" data-testid="heritage-manifesto-description">
+          {BRAND_HERITAGE_LINE}. ArcLoom celebrates handcraft through legacy silhouettes, rich textures, and regal detail.
+        </p>
+      </section>
 
       <section className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 py-16 md:grid-cols-2 md:px-8 md:py-24" data-testid="legacy-story-section">
         <div className="space-y-4" data-testid="legacy-story-text">
@@ -60,6 +112,28 @@ export default function HomePage() {
         </div>
         <div className="overflow-hidden border border-[#C5A059]/40" data-testid="legacy-story-image-container">
           <img src={REFERENCE_FEED_IMAGES[0]} alt="ArcLoom pink royal saree look" className="aspect-[4/5] w-full object-cover" data-testid="legacy-story-image" />
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="heritage-banners-section">
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#4A0404]" data-testid="heritage-banners-title">Curated Legacy Edits</h2>
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" data-testid="heritage-banners-grid">
+          {HERITAGE_BANNERS.map((banner, index) => (
+            <Link
+              key={banner.subtitle}
+              to={`/collections?category=${encodeURIComponent(index % 2 === 0 ? "Sarees" : "Couture")}`}
+              className="group relative overflow-hidden border border-[#E5E0D8]"
+              data-testid={`heritage-banner-card-${index}`}
+            >
+              <img src={banner.image} alt={banner.subtitle} className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" data-testid={`heritage-banner-image-${index}`} />
+              <div className="absolute inset-0 bg-[#2b110f]/35" />
+              <div className="absolute bottom-0 left-0 p-5 text-[#FDFCF8]">
+                <p className="text-xs uppercase tracking-[0.2em]" data-testid={`heritage-banner-title-${index}`}>{banner.title}</p>
+                <h3 className="font-display text-3xl" data-testid={`heritage-banner-subtitle-${index}`}>{banner.subtitle}</h3>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em]" data-testid={`heritage-banner-cta-${index}`}>Explore</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -78,11 +152,37 @@ export default function HomePage() {
         )}
         {!loadingFeatured && !featuredError && (
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4" data-testid="featured-products-grid">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featuredProducts.map((product, index) => (
+              <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         )}
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="runway-reels-section">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#4A0404]" data-testid="runway-reels-title">The Runway Bracket</h2>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.2em] text-[#4A0404] underline decoration-[#C5A059] underline-offset-4" data-testid="runway-reels-instagram-link">Watch on Instagram</a>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3" data-testid="runway-reels-grid">
+          {REEL_EMBED_LINKS.map((reel, index) => (
+            <a
+              key={reel.text}
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative overflow-hidden border border-[#E5E0D8] bg-[#F4F1EA]"
+              data-testid={`runway-reel-card-${index}`}
+            >
+              <img src={reel.image} alt={reel.text} className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-105" data-testid={`runway-reel-image-${index}`} />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#1c0505]/70" />
+              <div className="absolute bottom-0 left-0 p-4 text-[#FDFCF8]">
+                <p className="text-[11px] uppercase tracking-[0.2em]" data-testid={`runway-reel-label-${index}`}>{reel.text}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em]" data-testid={`runway-reel-play-${index}`}>Play Reel</p>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="court-chronicles-section">
@@ -98,6 +198,20 @@ export default function HomePage() {
               <img src={image} alt={`ArcLoom reference frame ${index + 1}`} className="aspect-[3/4] w-full object-cover" data-testid={`court-chronicle-image-${index}`} />
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mb-16 w-full max-w-7xl border border-[#E5E0D8] bg-[#F4F1EA] px-6 py-12 md:px-12" data-testid="final-inquiry-cta-section">
+        <p className="text-xs uppercase tracking-[0.24em] text-[#1B5E6D]" data-testid="final-inquiry-cta-kicker">Private Consultation</p>
+        <h2 className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl text-[#4A0404]" data-testid="final-inquiry-cta-title">Book your royal styling conversation.</h2>
+        <p className="mt-3 max-w-2xl text-sm text-[#5A5A5A]" data-testid="final-inquiry-cta-description">For bridal edits, family curation, and custom drapes — our team is available on WhatsApp and Instagram.</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href={WHATSAPP_LINK()} target="_blank" rel="noreferrer" data-testid="final-inquiry-whatsapp-link">
+            <Button className="rounded-none bg-[#4A0404] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#FDFCF8] hover:bg-[#2A0202]">Start on WhatsApp</Button>
+          </a>
+          <Link to="/contact" data-testid="final-inquiry-contact-link">
+            <Button variant="outline" className="rounded-none border-[#C5A059] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#4A0404] hover:bg-[#FDFCF8]">Contact Concierge</Button>
+          </Link>
         </div>
       </section>
     </main>

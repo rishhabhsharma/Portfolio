@@ -2,11 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Mulish:wght@300;400;500;700&family=Playfair+Display:wght@400;500;700&display=swap");
 
 body {
     margin: 0;
-    font-family: "Lato", sans-serif;
+    font-family: "Mulish", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -88,6 +88,10 @@ code {
     h6,
     .font-display {
         font-family: "Playfair Display", serif;
+    }
+
+    .font-royal {
+        font-family: "Cormorant Garamond", serif;
     }
 }
 

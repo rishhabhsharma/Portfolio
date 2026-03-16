@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { Instagram, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fetchProductById } from "@/lib/api";
-import { INSTAGRAM_URL, WHATSAPP_LINK } from "@/data/brand";
+import { INSTAGRAM_URL, REFERENCE_FEED_IMAGES, TEXTURE_IMAGES, WHATSAPP_LINK } from "@/data/brand";
 
 export default function ProductPage() {
   const { productId } = useParams();
@@ -55,6 +55,11 @@ export default function ProductPage() {
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr]" data-testid="product-content-layout">
         <div className="top-28 h-fit border border-[#E5E0D8] bg-[#F4F1EA] lg:sticky" data-testid="product-image-container">
           <img src={product.image_url} alt={product.name} className="aspect-[3/4] w-full object-cover object-center" data-testid="product-main-image" />
+          <div className="grid grid-cols-3 gap-[1px] border-t border-[#E5E0D8] bg-[#E5E0D8]" data-testid="product-gallery-grid">
+            {REFERENCE_FEED_IMAGES.slice(0, 3).map((image, index) => (
+              <img key={image} src={image} alt={`Style frame ${index + 1}`} className="aspect-square w-full object-cover" data-testid={`product-gallery-image-${index}`} />
+            ))}
+          </div>
         </div>
 
         <div className="space-y-6" data-testid="product-info-panel">
@@ -71,9 +76,17 @@ export default function ProductPage() {
             <p className="text-sm" data-testid="product-care">Care: {product.care_instructions}</p>
           </div>
 
-          <div className="rounded-none border border-[#C5A059]/50 bg-[#F4F1EA] p-4" data-testid="product-inquiry-panel">
+          <div className="relative overflow-hidden rounded-none border border-[#C5A059]/50 bg-[#F4F1EA] p-4" data-testid="product-inquiry-panel">
+            <img src={TEXTURE_IMAGES[1]} alt="Panel texture" className="texture-overlay" data-testid="product-inquiry-panel-texture" />
             <p className="text-xs uppercase tracking-[0.18em] text-[#4A0404]" data-testid="product-inquiry-heading">Concierge Inquiry</p>
             <p className="mt-2 text-sm text-[#5A5A5A]" data-testid="product-inquiry-description">Choose your drape, customization, and delivery timeline directly with our team.</p>
+          </div>
+
+          <div className="border border-[#E5E0D8] bg-[#FDFCF8] p-4" data-testid="product-style-note-panel">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#1B5E6D]" data-testid="product-style-note-kicker">Styling Note</p>
+            <p className="mt-2 font-royal text-2xl italic text-[#4A0404]" data-testid="product-style-note-text">
+              Pair with temple jewels and a handcrafted potli for a complete regal look.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-3" data-testid="product-inquiry-buttons">

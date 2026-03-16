@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { Instagram, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BRAND_NAME, INSTAGRAM_URL, WHATSAPP_LINK } from "@/data/brand";
+import { BRAND_HERITAGE_LINE, BRAND_NAME, INSTAGRAM_URL, WHATSAPP_LINK } from "@/data/brand";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -12,6 +12,11 @@ const navItems = [
 export const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E5E0D8] bg-[#FDFCF8]/85 backdrop-blur-xl" data-testid="main-navbar">
+      <div className="border-b border-[#C5A059]/30 bg-[#4A0404] px-4 py-1" data-testid="heritage-top-strip">
+        <p className="mx-auto max-w-7xl text-center text-[10px] uppercase tracking-[0.25em] text-[#FDFCF8] md:text-xs" data-testid="heritage-top-strip-text">
+          {BRAND_HERITAGE_LINE}
+        </p>
+      </div>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 md:px-8">
         <Link to="/" className="font-display text-xl tracking-[0.2em] text-[#4A0404]" data-testid="brand-home-link">
           {BRAND_NAME.toUpperCase()}

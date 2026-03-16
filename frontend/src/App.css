@@ -2,6 +2,10 @@
     animation: fadeInUp 0.8s ease-out;
 }
 
+.fade-in-slow {
+    animation: fadeInSlow 1.2s ease-out;
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -10,6 +14,15 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes fadeInSlow {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
 
@@ -22,6 +35,18 @@
     display: flex;
     min-width: max-content;
     animation: marqueeScroll 24s linear infinite;
+}
+
+.texture-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.parallax-lite {
+    background-attachment: fixed;
 }
 
 @keyframes marqueeScroll {

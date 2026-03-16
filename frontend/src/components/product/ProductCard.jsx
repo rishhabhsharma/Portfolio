@@ -2,11 +2,18 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_LINK } from "@/data/brand";
 
-export const ProductCard = ({ product }) => {
+const aspectByIndex = ["aspect-[3/4]", "aspect-[4/5]", "aspect-square", "aspect-[3/4]"];
+
+export const ProductCard = ({ product, index = 0 }) => {
   return (
     <article className="group bg-transparent" data-testid={`product-card-${product.id}`}>
       <Link to={`/product/${product.id}`} data-testid={`product-image-link-${product.id}`}>
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#F4F1EA]">
+        <div className={`relative overflow-hidden bg-[#F4F1EA] ${aspectByIndex[index % aspectByIndex.length]}`}>
+          <div className="absolute inset-x-0 top-0 z-10 flex justify-between p-3">
+            <span className="bg-[#FDFCF8]/80 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-[#4A0404]" data-testid={`product-tag-${product.id}`}>
+              Curated
+            </span>
+          </div>
           <img
             src={product.image_url}
             alt={product.name}
@@ -27,7 +34,7 @@ export const ProductCard = ({ product }) => {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <p className="text-base text-[#4A0404]" data-testid={`product-price-${product.id}`}>
+          <p className="font-royal text-2xl text-[#4A0404]" data-testid={`product-price-${product.id}`}>
             ₹{product.price.toLocaleString("en-IN")}
           </p>
           <div className="flex items-center gap-2">

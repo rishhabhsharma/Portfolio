@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { fetchFilters, fetchProducts } from "@/lib/api";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FilterSidebar } from "@/components/product/FilterSidebar";
+import { TEXTURE_IMAGES } from "@/data/brand";
 
 export default function CollectionsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -66,19 +67,42 @@ export default function CollectionsPage() {
         <p className="max-w-2xl text-sm text-[#5A5A5A]" data-testid="collections-page-subtitle">Filter by style and occasion to discover silhouettes inherited from dynasties and reimagined for modern celebrations.</p>
       </div>
 
+      <section className="relative mb-10 overflow-hidden border border-[#E5E0D8] bg-[#F4F1EA] p-5 md:p-8" data-testid="collections-intro-panel">
+        <img src={TEXTURE_IMAGES[0]} alt="Collection panel texture" className="texture-overlay" data-testid="collections-intro-texture" />
+        <p className="relative z-10 max-w-3xl font-royal text-2xl italic text-[#4A0404]" data-testid="collections-intro-quote">
+          “Every thread is a memory. Every silhouette, a return to courtly grace.”
+        </p>
+      </section>
+
+      <div className="mb-6 flex gap-2 overflow-x-auto pb-2 lg:hidden" data-testid="mobile-filter-chips-row">
+        {["All", ...categories].slice(0, 8).map((category, idx) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => setSelectedCategory(category)}
+            className={`whitespace-nowrap border px-3 py-2 text-xs uppercase tracking-[0.15em] ${selectedCategory === category ? "border-[#4A0404] bg-[#4A0404] text-[#FDFCF8]" : "border-[#C5A059]/60 bg-[#FDFCF8] text-[#4A0404]"}`}
+            data-testid={`mobile-category-chip-${idx}`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]" data-testid="shop-layout-grid">
-        <FilterSidebar
-          categories={categories}
-          occasions={occasions}
-          selectedCategory={selectedCategory}
-          selectedOccasion={selectedOccasion}
-          onCategoryChange={setSelectedCategory}
-          onOccasionChange={setSelectedOccasion}
-        />
+        <div className="hidden lg:block" data-testid="desktop-filter-sidebar-wrapper">
+          <FilterSidebar
+            categories={categories}
+            occasions={occasions}
+            selectedCategory={selectedCategory}
+            selectedOccasion={selectedOccasion}
+            onCategoryChange={setSelectedCategory}
+            onOccasionChange={setSelectedOccasion}
+          />
+        </div>
 
         <section data-testid="shop-results-section">
           {loadingProducts && (
-            <p className="mb-4 text-sm text-stone-500" data-testid="shop-loading-products-text">
+            <p className="mb-4 text-sm text-[#5A5A5A]" data-testid="shop-loading-products-text">
               Loading products...
             </p>
           )}
@@ -88,15 +112,15 @@ export default function CollectionsPage() {
             </p>
           )}
           {!loadingProducts && !productsError && (
-            <p className="mb-4 text-sm text-stone-500" data-testid="shop-result-count">
+            <p className="mb-4 text-sm text-[#5A5A5A]" data-testid="shop-result-count">
               {products.length} products found
             </p>
           )}
 
           {!loadingProducts && !productsError && (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
+              {products.map((product, index) => (
+                <ProductCard key={product.id} product={product} index={index} />
               ))}
             </div>
           )}
