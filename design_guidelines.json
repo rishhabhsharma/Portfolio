@@ -1,134 +1,197 @@
 {
   "brand_identity": {
-    "name": "LUMINA SILVER",
-    "description": "Handcrafted Indian-inspired silver jewellery for the modern soul.",
-    "tone": "Minimalist, Elegant, Timeless, Artisanal",
-    "target_audience": "Women who appreciate subtle luxury, heritage craftsmanship, and modern aesthetics.",
-    "theme": "light"
+    "name": "ArcLoom",
+    "tagline": "Inherited from dynasties, made for today",
+    "emotional_archetype": "Organic & Earthy (Heritage) + Jewel (Luxury)",
+    "core_values": ["Heritage", "Craftsmanship", "Minimalist Luxury", "Cultural Storytelling"],
+    "target_audience": "Women seeking culturally rich Indian ethnic couture for festive/wedding occasions"
   },
-  "typography": {
-    "font_family": {
-      "headings": "Playfair Display, serif",
-      "body": "Lato, sans-serif"
+  "design_system": {
+    "theme_strategy": {
+      "mode": "light",
+      "background_concept": "Royal Sandstone",
+      "notes": "Default to a warm, organic light theme. Avoid sterile white (#FFFFFF). Use #FDFCF8 or #FAF9F6 to mimic paper/stone."
     },
-    "scale": {
-      "h1": "text-4xl md:text-6xl font-serif tracking-tight",
-      "h2": "text-3xl md:text-5xl font-serif tracking-tight",
-      "h3": "text-2xl md:text-3xl font-serif",
-      "body_lg": "text-lg md:text-xl font-sans leading-relaxed",
-      "body_base": "text-base font-sans leading-relaxed",
-      "caption": "text-sm text-muted-foreground uppercase tracking-widest"
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Royal Maroon",
+          "hex": "#4A0404",
+          "usage": "Primary Buttons, Key Headings, Active States"
+        },
+        "secondary": {
+          "name": "Antique Gold",
+          "hex": "#C5A059",
+          "usage": "Borders, Accents, Icons, Hover Traces"
+        },
+        "accent": {
+          "name": "Peacock Teal",
+          "hex": "#1B5E6D",
+          "usage": "Special Badges, 'New Arrival' tags, Secondary Buttons"
+        },
+        "neutral": {
+          "bg_main": "#FDFCF8",
+          "bg_secondary": "#F4F1EA",
+          "text_main": "#1A1A1A",
+          "text_muted": "#5A5A5A",
+          "border": "#E5E0D8"
+        }
+      },
+      "gradients": {
+        "gold_shimmer": "linear-gradient(45deg, #C5A059 0%, #E5C585 50%, #C5A059 100%)",
+        "royal_fade": "linear-gradient(to bottom, transparent, #4A0404)"
+      }
     },
-    "weights": {
-      "light": "font-light",
-      "normal": "font-normal",
-      "medium": "font-medium",
-      "bold": "font-bold"
-    }
-  },
-  "colors": {
-    "palette": {
-      "primary": "#1C1917",
-      "secondary": "#57534E",
-      "background": "#FAFAFA",
-      "surface": "#FFFFFF",
-      "accent": "#E7E5E4",
-      "action": "#0F172A",
-      "success": "#10B981",
-      "error": "#EF4444",
-      "border": "#E5E5E5"
-    },
-    "usage": {
-      "text_primary": "text-stone-900",
-      "text_secondary": "text-stone-500",
-      "bg_main": "bg-neutral-50",
-      "bg_card": "bg-white",
-      "button_primary": "bg-stone-900 text-white hover:bg-stone-800",
-      "button_secondary": "bg-white text-stone-900 border border-stone-200 hover:bg-stone-50"
-    }
-  },
-  "layout": {
-    "container": "container mx-auto px-4 md:px-8 max-w-7xl",
-    "grid_system": {
-      "products": "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8",
-      "features": "grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+    "typography": {
+      "headings": {
+        "font_family": "Playfair Display, serif",
+        "weights": ["400", "500", "600"],
+        "tracking": "-0.02em",
+        "usage": "All section titles, hero text. Capitalize subtly."
+      },
+      "body": {
+        "font_family": "Lato, sans-serif",
+        "weights": ["300", "400"],
+        "tracking": "0.01em",
+        "usage": "Paragraphs, product descriptions, navigation."
+      },
+      "accent": {
+        "font_family": "Playfair Display, serif",
+        "style": "italic",
+        "usage": "Pull quotes, 'Est. 2024' tags, testimonial signatures"
+      }
     },
     "spacing": {
-      "section_padding": "py-16 md:py-24",
-      "element_spacing": "space-y-6"
+      "base_unit": "4px",
+      "container_padding": "px-6 md:px-12 lg:px-24",
+      "section_gap": "py-20 md:py-32",
+      "grid_gap": "gap-4 md:gap-8 lg:gap-12"
+    },
+    "shapes": {
+      "radius": {
+        "default": "rounded-none",
+        "buttons": "rounded-sm",
+        "cards": "rounded-none"
+      },
+      "borders": {
+        "width": "1px",
+        "style": "solid",
+        "color": "border-border"
+      }
     }
+  },
+  "layout_strategies": {
+    "grid_system": "The 'Bento' Grid - Mode A (Tetris)",
+    "container_width": "max-w-7xl mx-auto",
+    "mobile_first": true,
+    "rules": [
+      "Never center text by default unless it's a specific 'Statement' section.",
+      "Use asymmetry. If an image is on the left (col-span-6), text on the right should be offset (mt-12) to create tension.",
+      "Images in grids must have diverse aspect ratios (Portrait, Square, Landscape)."
+    ]
   },
   "components": {
     "buttons": {
-      "style": "rounded-none px-8 py-3 transition-all duration-300 font-medium tracking-wide uppercase text-sm",
-      "hover": "hover:opacity-90 active:scale-95"
+      "primary": "bg-[#4A0404] text-[#FDFCF8] hover:bg-[#2A0202] px-8 py-3 tracking-widest text-sm uppercase transition-all duration-300 rounded-none",
+      "secondary": "border border-[#4A0404] text-[#4A0404] hover:bg-[#4A0404] hover:text-white px-8 py-3 tracking-widest text-sm uppercase transition-all duration-300 rounded-none",
+      "text_link": "text-[#4A0404] underline underline-offset-4 decoration-[#C5A059] hover:decoration-2 transition-all"
     },
     "cards": {
-      "product": "group relative bg-white transition-shadow duration-300 hover:shadow-lg rounded-none border border-transparent hover:border-stone-100",
-      "image_container": "aspect-[3/4] overflow-hidden bg-stone-100 relative"
-    },
-    "inputs": {
-      "style": "w-full border-b border-stone-300 bg-transparent px-0 py-2 focus:border-stone-900 focus:outline-none rounded-none placeholder:text-stone-400 transition-colors"
+      "product": "group relative block overflow-hidden bg-transparent",
+      "product_image": "aspect-[3/4] object-cover w-full transition-transform duration-700 group-hover:scale-105",
+      "product_details": "mt-4 text-center md:text-left"
     },
     "navigation": {
-      "style": "sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-100",
-      "link": "text-sm uppercase tracking-widest hover:text-stone-600 transition-colors"
+      "style": "Minimalist, Sticky on scroll (Glassmorphism)",
+      "glass_effect": "backdrop-blur-md bg-[#FDFCF8]/80 border-b border-[#E5E0D8]/50"
     }
   },
-  "image_assets": {
-    "hero": {
-      "url": "https://images.unsplash.com/photo-1644385769124-aaa3616737ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB3b21hbiUyMHNpbHZlciUyMGpld2VsbGVyeSUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdGljfGVufDB8fHx8MTc3MzY4Nzc3OXww&ixlib=rb-4.1.0&q=85",
-      "alt": "Elegant Indian woman wearing silver earrings",
-      "description": "Main hero banner image."
+  "assets": {
+    "images": {
+      "hero_backgrounds": [
+        "https://images.unsplash.com/photo-1771170963409-3d8e216847c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjByb3lhbCUyMHBhbGFjZSUyMGFyY2hpdGVjdHVyZSUyMGFyY2hlcyUyMHN0b25lJTIwYmVpZ2V8ZW58MHx8fHwxNzczNjg5NDAxfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1646345976058-d54b4e1e353a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjByb3lhbCUyMHBhbGFjZSUyMGFyY2hpdGVjdHVyZSUyMGFyY2hlcyUyMHN0b25lJTIwYmVpZ2V8ZW58MHx8fHwxNzczNjg5NDAxfDA&ixlib=rb-4.1.0&q=85"
+      ],
+      "products": [
+        {
+            "url": "https://images.unsplash.com/photo-1737515046615-effce40918e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
+            "alt": "Royal Maroon Saree",
+            "category": "Sarees"
+        },
+        {
+            "url": "https://images.unsplash.com/photo-1651132151155-15f37e808f52?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
+            "alt": "Gold Embroidered Ensemble",
+            "category": "Couture"
+        },
+        {
+            "url": "https://images.unsplash.com/photo-1749318104909-ee768bac4d7e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
+            "alt": "Modern Heritage Saree",
+            "category": "Sarees"
+        }
+      ],
+      "textures": [
+        "https://images.unsplash.com/photo-1725677356693-cdd8b255250a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA6MjJ8MHwxfHNlYXJjaHw0fHxzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMG1hY3JvJTIwZ29sZCUyMHRocmVhZCUyMGVtYnJvaWRlcnl8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1651568564546-bae5547ff307?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA6MjJ8MHwxfHNlYXJjaHwyfHxzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMG1hY3JvJTIwZ29sZCUyMHRocmVhZCUyMGVtYnJvaWRlcnl8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85"
+      ]
     },
-    "categories": {
-      "earrings": {
-        "url": "https://images.unsplash.com/photo-1699894717165-f23fe4ab9356?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxzaWx2ZXIlMjBlYXJyaW5ncyUyMGluZGlhbiUyMHN0eWxlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MzY4Nzc4MXww&ixlib=rb-4.1.0&q=85",
-        "alt": "Silver earrings detail"
-      },
-      "necklaces": {
-        "url": "https://images.unsplash.com/photo-1718312267215-58bbba315a15?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxveGlkaXplZCUyMHNpbHZlciUyMG5lY2tsYWNlJTIwaW5kaWFuJTIwamV3ZWxsZXJ5JTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MzY4Nzc5NXww&ixlib=rb-4.1.0&q=85",
-        "alt": "Oxidized silver necklace"
-      },
-      "rings": {
-        "url": "https://images.unsplash.com/photo-1624588057318-5f1b2eb81012?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxqZXdlbGxlcnklMjBhcnRpc2FuJTIwaGFuZHMlMjB3b3JraW5nJTIwc2lsdmVyfGVufDB8fHx8MTc3MzY4Nzc4Mnww&ixlib=rb-4.1.0&q=85",
-        "alt": "Silver ring on finger"
-      }
-    },
-    "about": {
-      "url": "https://images.unsplash.com/photo-1628058494685-6c2f796ac24a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxqZXdlbGxlcnklMjBhcnRpc2FuJTIwaGFuZHMlMjB3b3JraW5nJTIwc2lsdmVyfGVufDB8fHx8MTc3MzY4Nzc4Mnww&ixlib=rb-4.1.0&q=85",
-      "alt": "Artisan crafting silver jewellery"
+    "icons": {
+        "library": "lucide-react",
+        "preferred": ["Crown", "Gem", "Scroll", "Leaf", "Sun", "Feather"]
     }
   },
-  "features": {
-    "filters": {
-      "categories": ["Earrings", "Necklaces", "Rings", "Anklets", "Bracelets"],
-      "occasions": ["Wedding", "Festive", "Daily Wear", "Office Wear", "Gifting"]
+  "page_specific_guidelines": {
+    "home": {
+      "sections": [
+        "Hero: Full height, text bottom-left, 'Inherited from dynasties, made for today'",
+        "Story: 'The Royal Legacy' - Text left, Palace Image right (Parallax)",
+        "Featured Collection: 'The Treasury' - Bento Grid of products",
+        "Craft: 'Behind the Seams' - Macro texture video/image with overlay text",
+        "Instagram Feed: 'The Court Chronicles' - 4-col grid of lifestyle shots"
+      ]
     },
-    "ecommerce": {
-      "cart_behavior": "Slide-out drawer from right",
-      "checkout_steps": ["Cart Review", "Shipping Details", "Payment", "Confirmation"],
-      "product_details": ["Description", "Material (925 Silver)", "Dimensions", "Care Instructions"]
+    "collections": {
+      "layout": "Masonry grid with filter sidebar (hidden on mobile)",
+      "card_style": "Minimal. No borders. Focus on the image."
+    },
+    "product_detail": {
+      "layout": "Two column. Left: Sticky image gallery. Right: Details scroll.",
+      "ctas": [
+        {"label": "Inquire on WhatsApp", "icon": "MessageCircle", "color": "green-600"},
+        {"label": "DM on Instagram", "icon": "Instagram", "color": "pink-600"}
+      ]
+    },
+    "contact": {
+        "layout": "Centered, high elegance.",
+        "content": "Concierge Service concept. 'Let us curate your legacy'."
     }
   },
-  "universal_guidelines": [
-    "Do not use gradients for text or buttons.",
-    "Ensure all interactive elements have a data-testid attribute.",
-    "Use generous whitespace (padding-y-24) between sections.",
-    "Images should have a subtle zoom effect on hover.",
-    "Typography should be legible with high contrast (APCA standards).",
-    "Avoid centering text for long paragraphs; use left alignment for readability.",
-    "Use shadcn/ui components but customize them to match the 'rounded-none' or 'rounded-sm' aesthetic.",
-    "Navigation must be sticky and glassmorphic.",
-    "Product images must be high quality and strictly cropped to show the product clearly."
-  ],
+  "motion_guidelines": {
+    "philosophy": "Slow, Regal, Heavy",
+    "transitions": "duration-700 ease-out",
+    "scroll": "Parallax on background images. Fade-in-up for text.",
+    "hover": "Subtle zoom (scale-105) for images. Gold underline expansion for links."
+  },
   "instructions_to_main_agent": [
-    "Implement the 'Shop' page with a sidebar for filters (Category & Occasion).",
-    "Use the provided Unsplash URLs for placeholder images until real product data is available.",
-    "Ensure the 'Add to Cart' button gives immediate visual feedback (e.g., toast notification via Sonner).",
-    "Build the Checkout flow as a multi-step process or a clean single-page accordion.",
-    "The 'About' page should tell the story of Indian heritage craftsmanship using the artisan image.",
-    "Maintain the minimalist aesthetic: White space is your friend. Do not clutter.",
-    "For the 'Home' page, use the Hero image full width with a strong value proposition text overlay."
-  ]
+    "1. Do not use standard Shadcn cards. Strip them of shadows and roundness. Go for flat, bordered or borderless aesthetics.",
+    "2. Implement the WhatsApp inquiry button as a primary conversion action, not just a contact link.",
+    "3. Use the 'textures' provided as background overlays with low opacity (5-10%) to give grain to the white backgrounds.",
+    "4. Ensure typography hierarchy is extreme: Headings should be massive (text-5xl+), body text refined and readable.",
+    "5. Use 'data-testid' on all buttons and inputs.",
+    "6. Create a 'Marquee' component for the 'Dynasty - Heritage - Craft' section using the 'Editorial Ribbon' style."
+  ],
+  "universal_guidelines": {
+    "dos": [
+      "Use 'Playfair Display' for all headers",
+      "Use 'Lato' for body text",
+      "Layered design elements",
+      "Glassmorphism with blur-xl",
+      "Responsive padding (px-6 mobile, px-24 desktop)"
+    ],
+    "donts": [
+      "No gradients on text",
+      "No rounded corners > 4px",
+      "No default blue links",
+      "No centered text blocks wider than 60ch"
+    ]
+  }
 }
