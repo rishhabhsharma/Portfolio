@@ -3,11 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import { fetchFilters, fetchProducts } from "@/lib/api";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FilterSidebar } from "@/components/product/FilterSidebar";
-import { useStore } from "@/context/StoreContext";
 
-export default function ShopPage() {
+export default function CollectionsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { addToCart } = useStore();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [occasions, setOccasions] = useState([]);
@@ -61,10 +59,11 @@ export default function ShopPage() {
   }, [selectedCategory, selectedOccasion, setSearchParams]);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="shop-page">
+    <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="collections-page">
       <div className="mb-8 space-y-3" data-testid="shop-header">
-        <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Lumina Collections</p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900">Shop Silver Jewellery</h1>
+        <p className="text-xs uppercase tracking-[0.2em] text-[#1B5E6D]">ArcLoom Collections</p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#4A0404]">Cultural Drapes & Couture</h1>
+        <p className="max-w-2xl text-sm text-[#5A5A5A]" data-testid="collections-page-subtitle">Filter by style and occasion to discover silhouettes inherited from dynasties and reimagined for modern celebrations.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]" data-testid="shop-layout-grid">
@@ -97,7 +96,7 @@ export default function ShopPage() {
           {!loadingProducts && !productsError && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           )}

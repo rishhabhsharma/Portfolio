@@ -86,6 +86,23 @@ def test_products_filter_by_category_and_occasion(api_client, api_base_url):
     assert all(item["occasion"] == occasion for item in occasion_data["products"])
 
 
+def test_product_detail_returns_matching_product(api_client, api_base_url, sample_product):
+    response = api_client.get(f"{api_base_url}/api/products/{sample_product['id']}")
+    assert response.status_code == 200
+
+    product = response.json()
+    assert product["id"] == sample_product["id"]
+    assert product["name"] == sample_product["name"]
+    assert isinstance(product["price"], (int, float))
+
+
+def test_product_detail_returns_404_for_invalid_id(api_client, api_base_url):
+    response = api_client.get(f"{api_base_url}/api/products/TEST-invalid-product-id")
+    assert response.status_code == 404
+    data = response.json()
+    assert data.get("detail") == "Product not found"
+
+
 def test_cart_get_empty_then_add_item_and_verify(api_client, api_base_url, cart_id, sample_product):
     empty_response = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
     assert empty_response.status_code == 200

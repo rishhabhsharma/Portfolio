@@ -1,23 +1,20 @@
 import { Link, NavLink } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
-import { useStore } from "@/context/StoreContext";
+import { Instagram, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BRAND_NAME, INSTAGRAM_URL, WHATSAPP_LINK } from "@/data/brand";
 
 const navItems = [
   { to: "/", label: "Home" },
-  { to: "/shop", label: "Shop" },
-  { to: "/about", label: "About" },
+  { to: "/collections", label: "Collections" },
   { to: "/contact", label: "Contact" },
 ];
 
 export const Navbar = () => {
-  const { cart } = useStore();
-
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/80 backdrop-blur-md" data-testid="main-navbar">
+    <header className="sticky top-0 z-50 border-b border-[#E5E0D8] bg-[#FDFCF8]/85 backdrop-blur-xl" data-testid="main-navbar">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 md:px-8">
-        <Link to="/" className="font-display text-xl tracking-[0.2em] text-stone-900" data-testid="brand-home-link">
-          LUMINA SILVER
+        <Link to="/" className="font-display text-xl tracking-[0.2em] text-[#4A0404]" data-testid="brand-home-link">
+          {BRAND_NAME.toUpperCase()}
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" data-testid="desktop-navigation">
@@ -26,7 +23,7 @@ export const Navbar = () => {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `text-xs uppercase tracking-[0.2em] transition-colors ${isActive ? "text-stone-900" : "text-stone-500 hover:text-stone-900"}`
+                `text-xs uppercase tracking-[0.2em] transition-colors ${isActive ? "text-[#4A0404]" : "text-[#5A5A5A] hover:text-[#4A0404]"}`
               }
               data-testid={`nav-link-${item.label.toLowerCase()}`}
             >
@@ -35,29 +32,34 @@ export const Navbar = () => {
           ))}
         </nav>
 
-        <Link to="/cart" data-testid="cart-link-button">
-          <Button variant="outline" className="rounded-none border-stone-300 bg-white px-4 py-2 text-xs uppercase tracking-[0.18em]">
-            <ShoppingBag className="mr-2 h-4 w-4" />
-            Cart
-            <span className="ml-2 inline-flex min-w-6 justify-center rounded-none border border-stone-300 px-1 py-0.5" data-testid="cart-item-count">
-              {cart.total_items || 0}
-            </span>
-          </Button>
-        </Link>
+        <div className="hidden items-center gap-2 md:flex" data-testid="desktop-cta-links">
+          <a href={WHATSAPP_LINK()} target="_blank" rel="noreferrer" data-testid="navbar-whatsapp-link">
+            <Button className="rounded-none bg-[#4A0404] px-4 text-xs uppercase tracking-[0.18em] text-[#FDFCF8] hover:bg-[#2A0202]">
+              <MessageCircle className="mr-2 h-4 w-4" /> Inquire
+            </Button>
+          </a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" data-testid="navbar-instagram-link">
+            <Button variant="outline" className="rounded-none border-[#C5A059] px-4 text-xs uppercase tracking-[0.18em] text-[#4A0404] hover:bg-[#F4F1EA]">
+              <Instagram className="mr-2 h-4 w-4" /> DM
+            </Button>
+          </a>
+        </div>
       </div>
 
-      <div className="border-t border-stone-100 px-4 py-2 md:hidden" data-testid="mobile-navigation">
+      <div className="border-t border-[#E5E0D8] px-4 py-2 md:hidden" data-testid="mobile-navigation">
         <div className="flex flex-wrap gap-4">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
-              className="text-xs uppercase tracking-[0.18em] text-stone-600"
+              className="text-xs uppercase tracking-[0.18em] text-[#5A5A5A]"
               data-testid={`mobile-nav-link-${item.label.toLowerCase()}`}
             >
               {item.label}
             </NavLink>
           ))}
+          <a href={WHATSAPP_LINK()} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.18em] text-[#4A0404]" data-testid="mobile-whatsapp-link">WhatsApp</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.18em] text-[#4A0404]" data-testid="mobile-instagram-link">Instagram</a>
         </div>
       </div>
     </header>

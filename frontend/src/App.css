@@ -17,3 +17,18 @@
     background: #1c1917;
     color: #fafaf9;
 }
+
+.dynasty-marquee-track {
+    display: flex;
+    min-width: max-content;
+    animation: marqueeScroll 24s linear infinite;
+}
+
+@keyframes marqueeScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
