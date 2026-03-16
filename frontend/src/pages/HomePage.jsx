@@ -17,11 +17,21 @@ const categories = [
 export default function HomePage() {
   const { addToCart } = useStore();
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [loadingFeatured, setLoadingFeatured] = useState(true);
+  const [featuredError, setFeaturedError] = useState("");
 
   useEffect(() => {
     const loadFeatured = async () => {
-      const data = await fetchProducts({ featured: true });
-      setFeaturedProducts(data.products || []);
+      setLoadingFeatured(true);
+      setFeaturedError("");
+      try {
+        const data = await fetchProducts({ featured: true });
+        setFeaturedProducts(data.products || []);
+      } catch {
+        setFeaturedError("Unable to load featured products right now.");
+      } finally {
+        setLoadingFeatured(false);
+      }
     };
     loadFeatured();
   }, []);
@@ -61,11 +71,23 @@ export default function HomePage() {
 
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="featured-products-section">
         <h2 className="font-display text-3xl text-stone-900">Featured Pieces</h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-testid="featured-products-grid">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
-          ))}
-        </div>
+        {loadingFeatured && (
+          <p className="mt-6 text-sm text-stone-500" data-testid="featured-products-loading-text">
+            Loading featured products...
+          </p>
+        )}
+        {featuredError && (
+          <p className="mt-6 text-sm text-red-600" data-testid="featured-products-error-text">
+            {featuredError}
+          </p>
+        )}
+        {!loadingFeatured && !featuredError && (
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-testid="featured-products-grid">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );

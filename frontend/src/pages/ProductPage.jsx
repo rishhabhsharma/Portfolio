@@ -9,20 +9,41 @@ export default function ProductPage() {
   const { productId } = useParams();
   const { addToCart } = useStore();
   const [product, setProduct] = useState(null);
+  const [loadingProduct, setLoadingProduct] = useState(true);
+  const [productError, setProductError] = useState("");
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     const loadProduct = async () => {
-      const data = await fetchProductById(productId);
-      setProduct(data);
+      setLoadingProduct(true);
+      setProductError("");
+      try {
+        const data = await fetchProductById(productId);
+        setProduct(data);
+      } catch {
+        setProductError("Unable to load product details.");
+      } finally {
+        setLoadingProduct(false);
+      }
     };
     loadProduct();
   }, [productId]);
 
-  if (!product) {
+  if (loadingProduct) {
     return (
       <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="product-loading-page">
         <p data-testid="product-loading-text">Loading product details...</p>
+      </main>
+    );
+  }
+
+  if (productError || !product) {
+    return (
+      <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="product-error-page">
+        <p className="text-sm text-red-600" data-testid="product-error-text">{productError || "Product not found."}</p>
+        <Link to="/shop" className="mt-4 inline-block text-xs uppercase tracking-[0.18em] text-stone-500 hover:text-stone-900" data-testid="product-error-back-link">
+          Back to Shop
+        </Link>
       </main>
     );
   }

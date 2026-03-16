@@ -11,25 +11,45 @@ export default function ShopPage() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [occasions, setOccasions] = useState([]);
+  const [loadingFilters, setLoadingFilters] = useState(true);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [filtersError, setFiltersError] = useState("");
+  const [productsError, setProductsError] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "All");
   const [selectedOccasion, setSelectedOccasion] = useState(searchParams.get("occasion") || "All");
 
   useEffect(() => {
     const loadFilters = async () => {
-      const response = await fetchFilters();
-      setCategories(response.categories || []);
-      setOccasions(response.occasions || []);
+      setLoadingFilters(true);
+      setFiltersError("");
+      try {
+        const response = await fetchFilters();
+        setCategories(response.categories || []);
+        setOccasions(response.occasions || []);
+      } catch {
+        setFiltersError("Unable to load filter options.");
+      } finally {
+        setLoadingFilters(false);
+      }
     };
     loadFilters();
   }, []);
 
   useEffect(() => {
     const loadProducts = async () => {
-      const response = await fetchProducts({
-        category: selectedCategory,
-        occasion: selectedOccasion,
-      });
-      setProducts(response.products || []);
+      setLoadingProducts(true);
+      setProductsError("");
+      try {
+        const response = await fetchProducts({
+          category: selectedCategory,
+          occasion: selectedOccasion,
+        });
+        setProducts(response.products || []);
+      } catch {
+        setProductsError("Unable to load products.");
+      } finally {
+        setLoadingProducts(false);
+      }
     };
 
     const params = {};
@@ -58,17 +78,42 @@ export default function ShopPage() {
         />
 
         <section data-testid="shop-results-section">
-          <p className="mb-4 text-sm text-stone-500" data-testid="shop-result-count">{products.length} products found</p>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
-            ))}
-          </div>
-          {products.length === 0 && (
+          {loadingProducts && (
+            <p className="mb-4 text-sm text-stone-500" data-testid="shop-loading-products-text">
+              Loading products...
+            </p>
+          )}
+          {productsError && (
+            <p className="mb-4 text-sm text-red-600" data-testid="shop-products-error-text">
+              {productsError}
+            </p>
+          )}
+          {!loadingProducts && !productsError && (
+            <p className="mb-4 text-sm text-stone-500" data-testid="shop-result-count">
+              {products.length} products found
+            </p>
+          )}
+
+          {!loadingProducts && !productsError && (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+              ))}
+            </div>
+          )}
+
+          {!loadingProducts && !productsError && products.length === 0 && (
             <p className="mt-10 text-sm text-stone-500" data-testid="shop-empty-state">No products found for this combination.</p>
           )}
         </section>
       </div>
+
+      {(loadingFilters || filtersError) && (
+        <div className="mt-4" data-testid="shop-filter-status-area">
+          {loadingFilters && <p className="text-xs text-stone-500" data-testid="shop-filters-loading-text">Loading filters...</p>}
+          {filtersError && <p className="text-xs text-red-600" data-testid="shop-filters-error-text">{filtersError}</p>}
+        </div>
+      )}
     </main>
   );
 }
