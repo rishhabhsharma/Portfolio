@@ -1,0 +1,74 @@
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { fetchFilters, fetchProducts } from "@/lib/api";
+import { ProductCard } from "@/components/product/ProductCard";
+import { FilterSidebar } from "@/components/product/FilterSidebar";
+import { useStore } from "@/context/StoreContext";
+
+export default function ShopPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { addToCart } = useStore();
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [occasions, setOccasions] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "All");
+  const [selectedOccasion, setSelectedOccasion] = useState(searchParams.get("occasion") || "All");
+
+  useEffect(() => {
+    const loadFilters = async () => {
+      const response = await fetchFilters();
+      setCategories(response.categories || []);
+      setOccasions(response.occasions || []);
+    };
+    loadFilters();
+  }, []);
+
+  useEffect(() => {
+    const loadProducts = async () => {
+      const response = await fetchProducts({
+        category: selectedCategory,
+        occasion: selectedOccasion,
+      });
+      setProducts(response.products || []);
+    };
+
+    const params = {};
+    if (selectedCategory !== "All") params.category = selectedCategory;
+    if (selectedOccasion !== "All") params.occasion = selectedOccasion;
+    setSearchParams(params);
+
+    loadProducts();
+  }, [selectedCategory, selectedOccasion, setSearchParams]);
+
+  return (
+    <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="shop-page">
+      <div className="mb-8 space-y-3" data-testid="shop-header">
+        <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Lumina Collections</p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900">Shop Silver Jewellery</h1>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]" data-testid="shop-layout-grid">
+        <FilterSidebar
+          categories={categories}
+          occasions={occasions}
+          selectedCategory={selectedCategory}
+          selectedOccasion={selectedOccasion}
+          onCategoryChange={setSelectedCategory}
+          onOccasionChange={setSelectedOccasion}
+        />
+
+        <section data-testid="shop-results-section">
+          <p className="mb-4 text-sm text-stone-500" data-testid="shop-result-count">{products.length} products found</p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="shop-products-grid">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+            ))}
+          </div>
+          {products.length === 0 && (
+            <p className="mt-10 text-sm text-stone-500" data-testid="shop-empty-state">No products found for this combination.</p>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
