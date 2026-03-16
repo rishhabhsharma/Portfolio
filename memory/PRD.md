@@ -10,6 +10,7 @@
 - Pages: **Home, Collections, Product Detail, Contact**
 - CTAs: **WhatsApp inquiry + Instagram DM + Contact form**
 - Brand line: **“Inherited from dynasties, made for today”**
+- Inspiration direction: **Divani-inspired ultra-rich royal heritage aesthetic** (not copied)
 
 ## Architecture Decisions
 - **Frontend:** React + React Router
@@ -46,6 +47,16 @@
 - Maintained API stability; testing now includes product detail endpoint coverage.
 - Completed lint, curl checks, screenshot walkthroughs, and testing-agent validation (frontend/backend 100%).
 
+### 2026-03-16 — Ultra-Rich Storefront Uplift (Divani-inspired)
+- Upgraded ArcLoom UI to a more premium editorial experience with:
+  - rotating palace hero, heritage top strip, richer typography hierarchy
+  - manifesto section, couture banner cards, runway bracket, and extended storytelling blocks
+  - improved collection page composition (mobile chips + desktop sidebar + richer grid rhythm)
+  - enhanced product detail panel (gallery strip + styling note + luxury panel treatments)
+  - elevated footer with newsletter capture interaction
+- Preserved storefront-only flow and inquiry-first conversion.
+- Completed self QA screenshots and testing-agent regression (`iteration_3.json`): frontend success rate 100%.
+
 ## Prioritized Backlog
 ### P0 (Critical)
 - Add CMS/admin controls for easy product and image updates by non-technical team
@@ -66,4 +77,5 @@
 3. Add curated “by event” landing modules (Mehendi, Sangeet, Reception)
 4. Improve image pipeline (optimized assets, optional CDN)
 5. Add structured SEO metadata for social sharing and search visibility
+6. Optional next phase: enable full ecommerce (cart + checkout + payments) when user re-confirms
 
