@@ -1,72 +1,69 @@
 # Product Requirements Document (PRD)
 
-## Original Problem Statement
-1. Initial request: "Build a widget that can be integrated with any website as an extension or hyperlink that makes the end user input pictures & later try on garments on their own body virtually."
-2. Updated user direction (active scope): "Make a website for a silver jewellery store that deals in Indian-inspired jewellery, keep it minimalistic" with explicit choices:
-   - Full e-commerce (add to cart + checkout online)
-   - Both category and occasion filters
+## Original Problem Statement Timeline
+1. Initial request: virtual try-on garment widget for external websites.
+2. Pivot #1: minimal silver jewellery e-commerce website.
+3. Pivot #2 (active): build a culturally rich + minimal website inspired by Instagram page `@arcloomofficial`.
+
+## Active Scope (Current)
+- Website type: **Catalog with inquiry** (no checkout requirement in active scope)
+- Pages: **Home, Collections, Product Detail, Contact**
+- CTAs: **WhatsApp inquiry + Instagram DM + Contact form**
+- Brand line: **“Inherited from dynasties, made for today”**
 
 ## Architecture Decisions
-- **Frontend:** React + React Router (multi-page storefront experience)
-- **Backend:** FastAPI with REST endpoints under `/api`
-- **Database:** MongoDB via Motor (`MONGO_URL` from backend `.env`)
-- **State Management:** React Context for cart state (`StoreContext`)
-- **Design System:** Minimalist light theme based on generated design guidelines (`Playfair Display` + `Lato`, stone palette, generous whitespace)
-- **Notifications:** Sonner toast for cart/contact feedback
+- **Frontend:** React + React Router
+- **Backend:** FastAPI (`/api/products`, `/api/filters`, `/api/products/{id}` used actively)
+- **Database:** MongoDB via Motor
+- **Design System:** “Royal Sandstone” light theme, maroon-gold palette, Playfair + Lato, minimal-but-regal composition
+- **Data Source Strategy:** curated seed catalog + user-provided Instagram screenshot references
 
 ## User Personas
-- **Primary Shopper:** Style-conscious buyer seeking Indian-inspired silver jewellery for wedding/festive/daily use
-- **Gift Buyer:** Visitor browsing by occasion and making quick purchases
-- **Mobile-First Customer:** User browsing catalog and completing checkout from phone
+- **Heritage Fashion Buyer:** Wants regal Indian drapes with premium storytelling
+- **Event Shopper:** Browses by occasion (wedding/reception/festive) and inquires quickly
+- **Instagram-led Visitor:** Lands from social profile and expects visual continuity
 
 ## Core Requirements (Static)
-- Minimalistic brand-forward storefront
-- Product browsing and detail pages
-- Filtering by both **category** and **occasion**
-- Add-to-cart and cart quantity management
-- Checkout flow and order confirmation page
-- Responsive layout, clear typography, and strong visual hierarchy
+- Cultural storytelling with minimalist layout
+- Collection browsing with category + occasion filters
+- Detailed product page with inquiry-first conversion
+- Contact page with concierge positioning
+- Fully responsive UI and consistent testability with `data-testid`
 
 ## What’s Been Implemented (with dates)
-### 2026-03-16
-- Built full backend commerce API in `backend/server.py`:
-  - `GET /api/products`
-  - `GET /api/products/{product_id}`
-  - `GET /api/filters`
-  - `GET /api/cart/{cart_id}`
-  - `POST /api/cart/{cart_id}/items`
-  - `PUT /api/cart/{cart_id}/items/{product_id}`
-  - `DELETE /api/cart/{cart_id}/items/{product_id}`
-  - `POST /api/checkout`
-- Added product seed data for Indian-inspired silver jewellery catalog.
-- Built complete frontend with routes/pages:
-  - Home, Shop, Product Detail, Cart, Checkout, Order Success, About, Contact
-- Implemented cart persistence via local storage cart ID + backend cart APIs.
-- Implemented category and occasion filters on Shop page.
-- Implemented checkout form and order placement flow.
-- Added loading/error states for Home, Shop, and Product pages (post-testing fix).
-- Added extensive `data-testid` attributes for interactive and critical elements.
-- Completed backend lint + frontend lint + manual curl/screenshot flow verification.
+### 2026-03-16 — Silver Jewellery Build (previous phase)
+- Built full e-commerce flow and API suite (products/cart/checkout).
+
+### 2026-03-16 — ArcLoom Rebrand & Scope Pivot (current phase)
+- Reworked frontend into ArcLoom catalog inquiry experience:
+  - Routes: `/`, `/collections`, `/product/:productId`, `/contact`
+  - New navbar/footer with WhatsApp + Instagram CTA links
+  - Hero section with brand statement and regal visual direction
+  - Dynasty-Heritage-Craft marquee + storytelling + Instagram-reference section
+- Reworked product cards and product detail pages for **inquiry-first conversion**.
+- Updated contact page to concierge style with form + direct action buttons.
+- Updated backend catalog seed to ArcLoom fashion inventory and auto-reseed logic when legacy dataset is present.
+- Maintained API stability; testing now includes product detail endpoint coverage.
+- Completed lint, curl checks, screenshot walkthroughs, and testing-agent validation (frontend/backend 100%).
 
 ## Prioritized Backlog
 ### P0 (Critical)
-- Integrate real payment gateway (Stripe/Razorpay) for production-grade transaction flow
-- Add inventory validation at checkout to prevent overselling in concurrent orders
+- Add CMS/admin controls for easy product and image updates by non-technical team
+- Persist contact inquiries to backend (currently toast-only on frontend)
 
 ### P1 (Important)
-- Add authentication for customer accounts and order history
-- Add search, sort, and pagination on Shop page
-- Add shipping fee/tax calculation and invoice-style order summary
+- Add lookbook/reel embedding section tied to Instagram posting cadence
+- Add product variant support (size, color, blouse customization notes)
 
 ### P2 (Enhancement)
-- Wishlist and save-for-later
-- Product reviews and ratings
-- CMS-style admin panel for products, collections, and banners
+- Add appointment booking for bridal consultations
+- Add multilingual content (English/Hindi)
+- Add editorial blog (“Dynasty Diaries”) for SEO and storytelling
 
 ## Features Remaining & Next Tasks List
-1. Payment integration (secure and real, with transaction status callback)
-2. Checkout hardening (coupon codes, tax logic, shipping zones)
-3. Order management dashboard for store owner
-4. SEO pass (metadata, OG tags, semantic enhancements)
-5. Performance pass (image optimization and lazy-loading refinements)
+1. Wire contact form submissions to backend + database
+2. Add lightweight admin editing for catalog records
+3. Add curated “by event” landing modules (Mehendi, Sangeet, Reception)
+4. Improve image pipeline (optimized assets, optional CDN)
+5. Add structured SEO metadata for social sharing and search visibility
 
