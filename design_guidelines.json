@@ -1,0 +1,134 @@
+{
+  "brand_identity": {
+    "name": "LUMINA SILVER",
+    "description": "Handcrafted Indian-inspired silver jewellery for the modern soul.",
+    "tone": "Minimalist, Elegant, Timeless, Artisanal",
+    "target_audience": "Women who appreciate subtle luxury, heritage craftsmanship, and modern aesthetics.",
+    "theme": "light"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Lato, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-serif tracking-tight",
+      "h2": "text-3xl md:text-5xl font-serif tracking-tight",
+      "h3": "text-2xl md:text-3xl font-serif",
+      "body_lg": "text-lg md:text-xl font-sans leading-relaxed",
+      "body_base": "text-base font-sans leading-relaxed",
+      "caption": "text-sm text-muted-foreground uppercase tracking-widest"
+    },
+    "weights": {
+      "light": "font-light",
+      "normal": "font-normal",
+      "medium": "font-medium",
+      "bold": "font-bold"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": "#1C1917",
+      "secondary": "#57534E",
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "accent": "#E7E5E4",
+      "action": "#0F172A",
+      "success": "#10B981",
+      "error": "#EF4444",
+      "border": "#E5E5E5"
+    },
+    "usage": {
+      "text_primary": "text-stone-900",
+      "text_secondary": "text-stone-500",
+      "bg_main": "bg-neutral-50",
+      "bg_card": "bg-white",
+      "button_primary": "bg-stone-900 text-white hover:bg-stone-800",
+      "button_secondary": "bg-white text-stone-900 border border-stone-200 hover:bg-stone-50"
+    }
+  },
+  "layout": {
+    "container": "container mx-auto px-4 md:px-8 max-w-7xl",
+    "grid_system": {
+      "products": "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8",
+      "features": "grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+    },
+    "spacing": {
+      "section_padding": "py-16 md:py-24",
+      "element_spacing": "space-y-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-none px-8 py-3 transition-all duration-300 font-medium tracking-wide uppercase text-sm",
+      "hover": "hover:opacity-90 active:scale-95"
+    },
+    "cards": {
+      "product": "group relative bg-white transition-shadow duration-300 hover:shadow-lg rounded-none border border-transparent hover:border-stone-100",
+      "image_container": "aspect-[3/4] overflow-hidden bg-stone-100 relative"
+    },
+    "inputs": {
+      "style": "w-full border-b border-stone-300 bg-transparent px-0 py-2 focus:border-stone-900 focus:outline-none rounded-none placeholder:text-stone-400 transition-colors"
+    },
+    "navigation": {
+      "style": "sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-100",
+      "link": "text-sm uppercase tracking-widest hover:text-stone-600 transition-colors"
+    }
+  },
+  "image_assets": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1644385769124-aaa3616737ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB3b21hbiUyMHNpbHZlciUyMGpld2VsbGVyeSUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdGljfGVufDB8fHx8MTc3MzY4Nzc3OXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Elegant Indian woman wearing silver earrings",
+      "description": "Main hero banner image."
+    },
+    "categories": {
+      "earrings": {
+        "url": "https://images.unsplash.com/photo-1699894717165-f23fe4ab9356?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxzaWx2ZXIlMjBlYXJyaW5ncyUyMGluZGlhbiUyMHN0eWxlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MzY4Nzc4MXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Silver earrings detail"
+      },
+      "necklaces": {
+        "url": "https://images.unsplash.com/photo-1718312267215-58bbba315a15?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxveGlkaXplZCUyMHNpbHZlciUyMG5lY2tsYWNlJTIwaW5kaWFuJTIwamV3ZWxsZXJ5JTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MzY4Nzc5NXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Oxidized silver necklace"
+      },
+      "rings": {
+        "url": "https://images.unsplash.com/photo-1624588057318-5f1b2eb81012?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxqZXdlbGxlcnklMjBhcnRpc2FuJTIwaGFuZHMlMjB3b3JraW5nJTIwc2lsdmVyfGVufDB8fHx8MTc3MzY4Nzc4Mnww&ixlib=rb-4.1.0&q=85",
+        "alt": "Silver ring on finger"
+      }
+    },
+    "about": {
+      "url": "https://images.unsplash.com/photo-1628058494685-6c2f796ac24a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxqZXdlbGxlcnklMjBhcnRpc2FuJTIwaGFuZHMlMjB3b3JraW5nJTIwc2lsdmVyfGVufDB8fHx8MTc3MzY4Nzc4Mnww&ixlib=rb-4.1.0&q=85",
+      "alt": "Artisan crafting silver jewellery"
+    }
+  },
+  "features": {
+    "filters": {
+      "categories": ["Earrings", "Necklaces", "Rings", "Anklets", "Bracelets"],
+      "occasions": ["Wedding", "Festive", "Daily Wear", "Office Wear", "Gifting"]
+    },
+    "ecommerce": {
+      "cart_behavior": "Slide-out drawer from right",
+      "checkout_steps": ["Cart Review", "Shipping Details", "Payment", "Confirmation"],
+      "product_details": ["Description", "Material (925 Silver)", "Dimensions", "Care Instructions"]
+    }
+  },
+  "universal_guidelines": [
+    "Do not use gradients for text or buttons.",
+    "Ensure all interactive elements have a data-testid attribute.",
+    "Use generous whitespace (padding-y-24) between sections.",
+    "Images should have a subtle zoom effect on hover.",
+    "Typography should be legible with high contrast (APCA standards).",
+    "Avoid centering text for long paragraphs; use left alignment for readability.",
+    "Use shadcn/ui components but customize them to match the 'rounded-none' or 'rounded-sm' aesthetic.",
+    "Navigation must be sticky and glassmorphic.",
+    "Product images must be high quality and strictly cropped to show the product clearly."
+  ],
+  "instructions_to_main_agent": [
+    "Implement the 'Shop' page with a sidebar for filters (Category & Occasion).",
+    "Use the provided Unsplash URLs for placeholder images until real product data is available.",
+    "Ensure the 'Add to Cart' button gives immediate visual feedback (e.g., toast notification via Sonner).",
+    "Build the Checkout flow as a multi-step process or a clean single-page accordion.",
+    "The 'About' page should tell the story of Indian heritage craftsmanship using the artisan image.",
+    "Maintain the minimalist aesthetic: White space is your friend. Do not clutter.",
+    "For the 'Home' page, use the Hero image full width with a strong value proposition text overlay."
+  ]
+}
