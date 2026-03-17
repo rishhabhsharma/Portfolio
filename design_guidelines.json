@@ -1,197 +1,154 @@
 {
-  "brand_identity": {
-    "name": "ArcLoom",
-    "tagline": "Inherited from dynasties, made for today",
-    "emotional_archetype": "Organic & Earthy (Heritage) + Jewel (Luxury)",
-    "core_values": ["Heritage", "Craftsmanship", "Minimalist Luxury", "Cultural Storytelling"],
-    "target_audience": "Women seeking culturally rich Indian ethnic couture for festive/wedding occasions"
+  "project_name": "ArcLoom",
+  "version": "1.0.0",
+  "last_updated": "2026-05-20",
+  "persona": {
+    "identity": "E1: The Anti-AI Designer",
+    "tone": "Opulent, Cinematic, Mysterious, Royal",
+    "core_principles": [
+      "Fusion over Imitation: Indian Heritage x Digital Brutalism",
+      "Emotion First: Every interaction must feel expensive (weighty, smooth)",
+      "Content is King: The product is the jewel, the UI is the velvet case",
+      "Dark Mode Default: No light mode toggle. We own the night."
+    ]
   },
-  "design_system": {
-    "theme_strategy": {
-      "mode": "light",
-      "background_concept": "Royal Sandstone",
-      "notes": "Default to a warm, organic light theme. Avoid sterile white (#FFFFFF). Use #FDFCF8 or #FAF9F6 to mimic paper/stone."
-    },
-    "colors": {
-      "palette": {
-        "primary": {
-          "name": "Royal Maroon",
-          "hex": "#4A0404",
-          "usage": "Primary Buttons, Key Headings, Active States"
-        },
-        "secondary": {
-          "name": "Antique Gold",
-          "hex": "#C5A059",
-          "usage": "Borders, Accents, Icons, Hover Traces"
-        },
-        "accent": {
-          "name": "Peacock Teal",
-          "hex": "#1B5E6D",
-          "usage": "Special Badges, 'New Arrival' tags, Secondary Buttons"
-        },
-        "neutral": {
-          "bg_main": "#FDFCF8",
-          "bg_secondary": "#F4F1EA",
-          "text_main": "#1A1A1A",
-          "text_muted": "#5A5A5A",
-          "border": "#E5E0D8"
-        }
+  "theme": {
+    "mode": "dark",
+    "strategy": "Jewel & Luxury Archetype",
+    "palette": {
+      "background": {
+        "default": "#050202",
+        "paper": "#0F0A0A",
+        "subtle": "#1A1515"
+      },
+      "primary": {
+        "main": "#5D0E18",
+        "light": "#7A1624",
+        "dark": "#3B060C",
+        "foreground": "#F5F5F0"
+      },
+      "secondary": {
+        "main": "#D4AF37",
+        "light": "#E5C565",
+        "dark": "#997B20",
+        "foreground": "#050202"
+      },
+      "text": {
+        "primary": "#F5F5F0",
+        "secondary": "#A8A29E",
+        "muted": "#57534E",
+        "accent": "#D4AF37"
+      },
+      "status": {
+        "success": "#1B4D3E",
+        "error": "#7F1D1D",
+        "warning": "#78350F",
+        "info": "#1E3A8A"
       },
       "gradients": {
-        "gold_shimmer": "linear-gradient(45deg, #C5A059 0%, #E5C585 50%, #C5A059 100%)",
-        "royal_fade": "linear-gradient(to bottom, transparent, #4A0404)"
-      }
-    },
-    "typography": {
-      "headings": {
-        "font_family": "Playfair Display, serif",
-        "weights": ["400", "500", "600"],
-        "tracking": "-0.02em",
-        "usage": "All section titles, hero text. Capitalize subtly."
-      },
-      "body": {
-        "font_family": "Lato, sans-serif",
-        "weights": ["300", "400"],
-        "tracking": "0.01em",
-        "usage": "Paragraphs, product descriptions, navigation."
-      },
-      "accent": {
-        "font_family": "Playfair Display, serif",
-        "style": "italic",
-        "usage": "Pull quotes, 'Est. 2024' tags, testimonial signatures"
-      }
-    },
-    "spacing": {
-      "base_unit": "4px",
-      "container_padding": "px-6 md:px-12 lg:px-24",
-      "section_gap": "py-20 md:py-32",
-      "grid_gap": "gap-4 md:gap-8 lg:gap-12"
-    },
-    "shapes": {
-      "radius": {
-        "default": "rounded-none",
-        "buttons": "rounded-sm",
-        "cards": "rounded-none"
-      },
-      "borders": {
-        "width": "1px",
-        "style": "solid",
-        "color": "border-border"
+        "royal_gold": "linear-gradient(135deg, #D4AF37 0%, #997B20 100%)",
+        "velvet_maroon": "linear-gradient(180deg, rgba(93, 14, 24, 0) 0%, rgba(93, 14, 24, 0.4) 100%)",
+        "night_fade": "linear-gradient(to bottom, transparent, #050202)"
       }
     }
   },
-  "layout_strategies": {
-    "grid_system": "The 'Bento' Grid - Mode A (Tetris)",
-    "container_width": "max-w-7xl mx-auto",
-    "mobile_first": true,
-    "rules": [
-      "Never center text by default unless it's a specific 'Statement' section.",
-      "Use asymmetry. If an image is on the left (col-span-6), text on the right should be offset (mt-12) to create tension.",
-      "Images in grids must have diverse aspect ratios (Portrait, Square, Landscape)."
-    ]
+  "typography": {
+    "font_family": {
+      "heading": "\"Playfair Display\", serif",
+      "body": "\"Mulish\", sans-serif",
+      "accent": "\"Cormorant Garamond\", serif",
+      "mono": "\"JetBrains Mono\", monospace"
+    },
+    "scale": {
+      "h1": "text-6xl md:text-8xl tracking-tight font-display font-medium",
+      "h2": "text-4xl md:text-5xl tracking-tight font-display",
+      "h3": "text-2xl md:text-3xl font-royal italic tracking-wide",
+      "body_lg": "text-lg leading-relaxed text-muted-foreground",
+      "body_base": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-xs tracking-[0.2em] uppercase text-accent/80 font-medium"
+    }
+  },
+  "spacing_and_layout": {
+    "container": {
+      "max_width": "max-w-[1400px]",
+      "padding": "px-6 md:px-12 lg:px-24"
+    },
+    "grid_system": {
+      "bento_marketing": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 md:gap-8",
+      "dense_dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+    },
+    "sections": {
+      "spacing": "py-24 md:py-32",
+      "gap": "gap-12 md:gap-16"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "border border-white/10",
+    "glassmorphism": "bg-black/40 backdrop-blur-xl border-white/5",
+    "shadows": {
+      "glow": "0 0 40px -10px rgba(212, 175, 55, 0.15)",
+      "depth": "0 20px 40px -20px rgba(0,0,0,0.8)"
+    },
+    "textures": {
+      "grain": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E\")"
+    }
   },
   "components": {
-    "buttons": {
-      "primary": "bg-[#4A0404] text-[#FDFCF8] hover:bg-[#2A0202] px-8 py-3 tracking-widest text-sm uppercase transition-all duration-300 rounded-none",
-      "secondary": "border border-[#4A0404] text-[#4A0404] hover:bg-[#4A0404] hover:text-white px-8 py-3 tracking-widest text-sm uppercase transition-all duration-300 rounded-none",
-      "text_link": "text-[#4A0404] underline underline-offset-4 decoration-[#C5A059] hover:decoration-2 transition-all"
+    "storefront": {
+      "hero_parallax": {
+        "description": "Full-screen cinematic hero with parallax scroll. Palace image moves slower than text.",
+        "library": "framer-motion (useScroll, useTransform)",
+        "image_url": "https://images.unsplash.com/photo-1741358706871-54d5eba64b41?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHw0fHxjaW5lbWF0aWMlMjBkYXJrJTIwaW5kaWFuJTIwcGFsYWNlJTIwYXJjaGl0ZWN0dXJlJTIwbmlnaHQlMjBnb2xkZW4lMjBob3VyfGVufDB8fHx8MTc3Mzc2ODkzN3ww&ixlib=rb-4.1.0&q=85"
+      },
+      "product_card": {
+        "style": "Minimal, sharp edges, no padding. Image zoom on hover. Text appears on hover.",
+        "aspect_ratio": "aspect-[3/4]"
+      },
+      "navigation": {
+        "style": "Floating glass header. Logo centered or left. Gold accent on active state."
+      }
     },
-    "cards": {
-      "product": "group relative block overflow-hidden bg-transparent",
-      "product_image": "aspect-[3/4] object-cover w-full transition-transform duration-700 group-hover:scale-105",
-      "product_details": "mt-4 text-center md:text-left"
-    },
-    "navigation": {
-      "style": "Minimalist, Sticky on scroll (Glassmorphism)",
-      "glass_effect": "backdrop-blur-md bg-[#FDFCF8]/80 border-b border-[#E5E0D8]/50"
+    "admin": {
+      "layout": "Sidebar navigation (collapsible). High density data tables.",
+      "charts": "Recharts with custom tooltips (dark theme). Colors: Gold, Maroon, Teal, Slate.",
+      "inputs": "Shadcn Input with darker background (#0F0A0A) and border-white/10."
     }
   },
-  "assets": {
-    "images": {
-      "hero_backgrounds": [
-        "https://images.unsplash.com/photo-1771170963409-3d8e216847c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjByb3lhbCUyMHBhbGFjZSUyMGFyY2hpdGVjdHVyZSUyMGFyY2hlcyUyMHN0b25lJTIwYmVpZ2V8ZW58MHx8fHwxNzczNjg5NDAxfDA&ixlib=rb-4.1.0&q=85",
-        "https://images.unsplash.com/photo-1646345976058-d54b4e1e353a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjByb3lhbCUyMHBhbGFjZSUyMGFyY2hpdGVjdHVyZSUyMGFyY2hlcyUyMHN0b25lJTIwYmVpZ2V8ZW58MHx8fHwxNzczNjg5NDAxfDA&ixlib=rb-4.1.0&q=85"
-      ],
-      "products": [
-        {
-            "url": "https://images.unsplash.com/photo-1737515046615-effce40918e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
-            "alt": "Royal Maroon Saree",
-            "category": "Sarees"
-        },
-        {
-            "url": "https://images.unsplash.com/photo-1651132151155-15f37e808f52?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
-            "alt": "Gold Embroidered Ensemble",
-            "category": "Couture"
-        },
-        {
-            "url": "https://images.unsplash.com/photo-1749318104909-ee768bac4d7e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBmYXNoaW9uJTIwbW9kZWwlMjBzYXJlZSUyMG1hcm9vbiUyMGdvbGQlMjBqZXdlbHJ5JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
-            "alt": "Modern Heritage Saree",
-            "category": "Sarees"
-        }
-      ],
-      "textures": [
-        "https://images.unsplash.com/photo-1725677356693-cdd8b255250a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA6MjJ8MHwxfHNlYXJjaHw0fHxzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMG1hY3JvJTIwZ29sZCUyMHRocmVhZCUyMGVtYnJvaWRlcnl8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85",
-        "https://images.unsplash.com/photo-1651568564546-bae5547ff307?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA6MjJ8MHwxfHNlYXJjaHwyfHxzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMG1hY3JvJTIwZ29sZCUyMHRocmVhZCUyMGVtYnJvaWRlcnl8ZW58MHx8fHwxNzczNjg5NDAzfDA&ixlib=rb-4.1.0&q=85"
-      ]
-    },
-    "icons": {
-        "library": "lucide-react",
-        "preferred": ["Crown", "Gem", "Scroll", "Leaf", "Sun", "Feather"]
-    }
-  },
-  "page_specific_guidelines": {
-    "home": {
-      "sections": [
-        "Hero: Full height, text bottom-left, 'Inherited from dynasties, made for today'",
-        "Story: 'The Royal Legacy' - Text left, Palace Image right (Parallax)",
-        "Featured Collection: 'The Treasury' - Bento Grid of products",
-        "Craft: 'Behind the Seams' - Macro texture video/image with overlay text",
-        "Instagram Feed: 'The Court Chronicles' - 4-col grid of lifestyle shots"
-      ]
-    },
-    "collections": {
-      "layout": "Masonry grid with filter sidebar (hidden on mobile)",
-      "card_style": "Minimal. No borders. Focus on the image."
-    },
-    "product_detail": {
-      "layout": "Two column. Left: Sticky image gallery. Right: Details scroll.",
-      "ctas": [
-        {"label": "Inquire on WhatsApp", "icon": "MessageCircle", "color": "green-600"},
-        {"label": "DM on Instagram", "icon": "Instagram", "color": "pink-600"}
-      ]
-    },
-    "contact": {
-        "layout": "Centered, high elegance.",
-        "content": "Concierge Service concept. 'Let us curate your legacy'."
-    }
-  },
-  "motion_guidelines": {
-    "philosophy": "Slow, Regal, Heavy",
-    "transitions": "duration-700 ease-out",
-    "scroll": "Parallax on background images. Fade-in-up for text.",
-    "hover": "Subtle zoom (scale-105) for images. Gold underline expansion for links."
+  "image_assets": {
+    "hero_palace": "https://images.unsplash.com/photo-1741358706871-54d5eba64b41?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHw0fHxjaW5lbWF0aWMlMjBkYXJrJTIwaW5kaWFuJTIwcGFsYWNlJTIwYXJjaGl0ZWN0dXJlJTIwbmlnaHQlMjBnb2xkZW4lMjBob3VyfGVufDB8fHx8MTc3Mzc2ODkzN3ww&ixlib=rb-4.1.0&q=85",
+    "fashion_model_1": "https://images.unsplash.com/photo-1640745691934-1403879c3ae6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBpbmRpYW4lMjBicmlkYWwlMjBmYXNoaW9uJTIwbW9kZWwlMjBkYXJrJTIwYmFja2dyb3VuZCUyMGxlaGVuZ2F8ZW58MHx8fHwxNzczNzY4OTM5fDA&ixlib=rb-4.1.0&q=85",
+    "fashion_model_2": "https://images.unsplash.com/photo-1757598077205-69a927f0240f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBpbmRpYW4lMjBicmlkYWwlMjBmYXNoaW9uJTIwbW9kZWwlMjBkYXJrJTIwYmFja2dyb3VuZCUyMGxlaGVuZ2F8ZW58MHx8fHwxNzczNzY4OTM5fDA&ixlib=rb-4.1.0&q=85",
+    "texture_velvet": "https://images.unsplash.com/photo-1683356608966-003fa7bfa8df?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxkYXJrJTIwcmVkJTIwdmVsdmV0JTIwZmFicmljJTIwdGV4dHVyZSUyMGdvbGQlMjBkdXN0fGVufDB8fHx8MTc3Mzc2ODkzOXww&ixlib=rb-4.1.0&q=85",
+    "jewelry_gold": "https://images.unsplash.com/photo-1719862057229-4dd650b5ccee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBnb2xkJTIwamV3ZWxyeSUyMG5lY2tsYWNlJTIwaW50cmljYXRlJTIwZGVzaWduJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzczNzY4OTQwfDA&ixlib=rb-4.1.0&q=85"
   },
   "instructions_to_main_agent": [
-    "1. Do not use standard Shadcn cards. Strip them of shadows and roundness. Go for flat, bordered or borderless aesthetics.",
-    "2. Implement the WhatsApp inquiry button as a primary conversion action, not just a contact link.",
-    "3. Use the 'textures' provided as background overlays with low opacity (5-10%) to give grain to the white backgrounds.",
-    "4. Ensure typography hierarchy is extreme: Headings should be massive (text-5xl+), body text refined and readable.",
-    "5. Use 'data-testid' on all buttons and inputs.",
-    "6. Create a 'Marquee' component for the 'Dynasty - Heritage - Craft' section using the 'Editorial Ribbon' style."
+    "Install 'framer-motion' and 'clsx' and 'tailwind-merge' if not present.",
+    "Install 'recharts' for the admin dashboard.",
+    "Do NOT use gradients for the main background. Use the solid #050202 with the grain texture overlay.",
+    "For the Parallax Hero: Create a component 'ParallaxHero.js'. Use 'useScroll' from framer-motion to map Y scroll to opacity and y-position of the text vs image.",
+    "Use 'Playfair Display' for all Headings (H1-H4). Use 'Cormorant Garamond' for italics/accents. Use 'Mulish' for body text.",
+    "Admin Dashboard must NOT look like Vercel. It must be Dark Mode only, with Gold accents for active states.",
+    "Products Page: Use a Masonry or asymmetric grid layout, not a boring 3-column grid.",
+    "Ensure 'data-testid' is added to ALL interactive elements (buttons, inputs, links)."
   ],
-  "universal_guidelines": {
-    "dos": [
-      "Use 'Playfair Display' for all headers",
-      "Use 'Lato' for body text",
-      "Layered design elements",
-      "Glassmorphism with blur-xl",
-      "Responsive padding (px-6 mobile, px-24 desktop)"
-    ],
-    "donts": [
-      "No gradients on text",
-      "No rounded corners > 4px",
-      "No default blue links",
-      "No centered text blocks wider than 60ch"
-    ]
-  }
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Components MUST use named exports (export const ComponentName = ...).",
+    "Pages MUST use default exports (export default function PageName() {...}).",
+    "Use 'sonner' for toasts."
+  ]
 }
