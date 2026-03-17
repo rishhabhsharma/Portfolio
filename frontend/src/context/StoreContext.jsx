@@ -3,14 +3,16 @@ import { toast } from "sonner";
 import {
   addToCartApi,
   fetchCart,
+  getSessionId,
   removeCartItemApi,
+  trackEventApi,
   updateCartItemApi,
 } from "@/lib/api";
 
 const StoreContext = createContext(null);
 
 const getOrCreateCartId = () => {
-  const key = "lumina-cart-id";
+  const key = "arcloom-cart-id";
   const existing = localStorage.getItem(key);
   if (existing) return existing;
   const newId = `cart-${crypto.randomUUID()}`;
@@ -48,6 +50,12 @@ export const StoreProvider = ({ children }) => {
     try {
       const response = await addToCartApi(cartId, productId, quantity);
       setCart(response);
+      await trackEventApi({
+        session_id: getSessionId(),
+        path: window.location.pathname,
+        event_type: "add_to_cart",
+        value: quantity,
+      });
       toast.success("Added to cart");
     } catch {
       toast.error("Unable to add product to cart.");

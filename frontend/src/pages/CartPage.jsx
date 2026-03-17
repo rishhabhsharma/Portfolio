@@ -16,25 +16,25 @@ export default function CartPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24" data-testid="cart-page">
-      <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-stone-900" data-testid="cart-page-title">Your Cart</h1>
+      <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F4E7CF]" data-testid="cart-page-title">Your Cart</h1>
 
       {cart.items.length === 0 ? (
-        <section className="mt-8 border border-stone-200 bg-white p-6" data-testid="cart-empty-state">
-          <p className="text-sm text-stone-600" data-testid="cart-empty-message">Your cart is currently empty.</p>
-          <Link to="/shop" data-testid="cart-empty-shop-link">
-            <Button className="mt-4 rounded-none bg-stone-900 px-6 text-xs uppercase tracking-[0.18em] text-white hover:bg-stone-800">Continue Shopping</Button>
+        <section className="mt-8 border border-[#5d3a2c] bg-[#170f0f] p-6" data-testid="cart-empty-state">
+          <p className="text-sm text-[#d8c8ae]" data-testid="cart-empty-message">Your cart is currently empty.</p>
+          <Link to="/collections" data-testid="cart-empty-shop-link">
+            <Button className="mt-4 rounded-none bg-[#4A0404] px-6 text-xs uppercase tracking-[0.18em] text-[#FDFCF8] hover:bg-[#2A0202]">Continue Shopping</Button>
           </Link>
         </section>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]" data-testid="cart-content-grid">
           <section className="space-y-4" data-testid="cart-items-section">
             {cart.items.map((item) => (
-              <article key={item.product.id} className="grid grid-cols-[90px_1fr] gap-4 border border-stone-200 bg-white p-4 sm:grid-cols-[120px_1fr]" data-testid={`cart-item-${item.product.id}`}>
+              <article key={item.product.id} className="grid grid-cols-[90px_1fr] gap-4 border border-[#5d3a2c] bg-[#170f0f] p-4 sm:grid-cols-[120px_1fr]" data-testid={`cart-item-${item.product.id}`}>
                 <img src={item.product.image_url} alt={item.product.name} className="aspect-[3/4] w-full object-cover" data-testid={`cart-item-image-${item.product.id}`} />
                 <div className="space-y-3">
-                  <h2 className="font-display text-2xl text-stone-900" data-testid={`cart-item-name-${item.product.id}`}>{item.product.name}</h2>
-                  <p className="text-sm text-stone-500" data-testid={`cart-item-meta-${item.product.id}`}>{item.product.category} · {item.product.occasion}</p>
-                  <p className="text-sm text-stone-900" data-testid={`cart-item-line-total-${item.product.id}`}>₹{item.line_total.toLocaleString("en-IN")}</p>
+                  <h2 className="font-display text-2xl text-[#F4E7CF]" data-testid={`cart-item-name-${item.product.id}`}>{item.product.name}</h2>
+                  <p className="text-sm text-[#d8c8ae]" data-testid={`cart-item-meta-${item.product.id}`}>{item.product.category} · {item.product.occasion}</p>
+                  <p className="text-sm text-[#F4E7CF]" data-testid={`cart-item-line-total-${item.product.id}`}>₹{item.line_total.toLocaleString("en-IN")}</p>
 
                   <div className="flex flex-wrap items-center gap-3" data-testid={`cart-item-controls-${item.product.id}`}>
                     <Button
@@ -68,14 +68,14 @@ export default function CartPage() {
             ))}
           </section>
 
-          <aside className="h-fit border border-stone-200 bg-white p-5" data-testid="cart-summary-section">
-            <h2 className="font-display text-2xl text-stone-900" data-testid="cart-summary-title">Order Summary</h2>
-            <div className="mt-4 flex justify-between text-sm" data-testid="cart-summary-subtotal-row">
+          <aside className="h-fit border border-[#5d3a2c] bg-[#170f0f] p-5" data-testid="cart-summary-section">
+            <h2 className="font-display text-2xl text-[#F4E7CF]" data-testid="cart-summary-title">Order Summary</h2>
+            <div className="mt-4 flex justify-between text-sm text-[#d8c8ae]" data-testid="cart-summary-subtotal-row">
               <span>Subtotal</span>
               <span data-testid="cart-summary-subtotal-value">₹{cart.subtotal.toLocaleString("en-IN")}</span>
             </div>
             <Link to="/checkout" data-testid="proceed-to-checkout-link">
-              <Button className="mt-6 w-full rounded-none bg-stone-900 px-6 py-3 text-xs uppercase tracking-[0.18em] text-white hover:bg-stone-800" data-testid="proceed-to-checkout-button">
+              <Button className="mt-6 w-full rounded-none bg-[#4A0404] px-6 py-3 text-xs uppercase tracking-[0.18em] text-[#FDFCF8] hover:bg-[#2A0202]" data-testid="proceed-to-checkout-button">
                 Proceed to Checkout
               </Button>
             </Link>

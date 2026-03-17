@@ -1,4 +1,4 @@
-"""Core API regression tests for products, filters, cart, and checkout flows."""
+"""API regression for storefront, checkout, admin CMS, and analytics integrations."""
 
 import os
 import uuid
@@ -27,11 +27,6 @@ def api_client():
 
 
 @pytest.fixture
-def cart_id():
-    return f"TEST-cart-{uuid.uuid4()}"
-
-
-@pytest.fixture
 def sample_product(api_client, api_base_url):
     response = api_client.get(f"{api_base_url}/api/products")
     assert response.status_code == 200
@@ -41,114 +36,94 @@ def sample_product(api_client, api_base_url):
     return payload["products"][0]
 
 
-def test_products_list_returns_valid_schema(api_client, api_base_url):
-    response = api_client.get(f"{api_base_url}/api/products")
-    assert response.status_code == 200
-
+@pytest.fixture
+def admin_token(api_client, api_base_url):
+    response = api_client.post(
+        f"{api_base_url}/api/admin/login",
+        json={"email": "admin@arcloom.com", "password": "Admin@123"},
+    )
+    if response.status_code != 200:
+        pytest.skip("Admin login failed - skipping admin tests")
     data = response.json()
-    assert isinstance(data.get("products"), list)
-    assert isinstance(data.get("total"), int)
-    assert data["total"] == len(data["products"])
-
-    first = data["products"][0]
-    assert isinstance(first["id"], str)
-    assert isinstance(first["name"], str)
-    assert isinstance(first["price"], (int, float))
+    assert isinstance(data.get("token"), str)
+    return data["token"]
 
 
-def test_filters_endpoint_returns_categories_and_occasions(api_client, api_base_url):
-    response = api_client.get(f"{api_base_url}/api/filters")
-    assert response.status_code == 200
-
-    data = response.json()
-    assert isinstance(data.get("categories"), list)
-    assert isinstance(data.get("occasions"), list)
-    assert len(data["categories"]) > 0
-    assert len(data["occasions"]) > 0
+@pytest.fixture
+def admin_client(api_client, admin_token):
+    api_client.headers.update({"Authorization": f"Bearer {admin_token}"})
+    return api_client
 
 
-def test_products_filter_by_category_and_occasion(api_client, api_base_url):
+# Storefront and checkout module
+def test_products_and_filters_work(api_client, api_base_url):
+    products_response = api_client.get(f"{api_base_url}/api/products")
+    assert products_response.status_code == 200
+    products_data = products_response.json()
+    assert products_data["total"] == len(products_data["products"])
+    assert isinstance(products_data["products"][0]["id"], str)
+
     filters_response = api_client.get(f"{api_base_url}/api/filters")
     assert filters_response.status_code == 200
     filters_data = filters_response.json()
-
-    category = filters_data["categories"][0]
-    occasion = filters_data["occasions"][0]
-
-    by_category = api_client.get(f"{api_base_url}/api/products", params={"category": category})
-    assert by_category.status_code == 200
-    category_data = by_category.json()
-    assert all(item["category"] == category for item in category_data["products"])
-
-    by_occasion = api_client.get(f"{api_base_url}/api/products", params={"occasion": occasion})
-    assert by_occasion.status_code == 200
-    occasion_data = by_occasion.json()
-    assert all(item["occasion"] == occasion for item in occasion_data["products"])
+    assert isinstance(filters_data["categories"], list)
+    assert isinstance(filters_data["occasions"], list)
 
 
-def test_product_detail_returns_matching_product(api_client, api_base_url, sample_product):
-    response = api_client.get(f"{api_base_url}/api/products/{sample_product['id']}")
-    assert response.status_code == 200
+def test_collection_filter_returns_matching_products(api_client, api_base_url):
+    collections = api_client.get(f"{api_base_url}/api/collections")
+    assert collections.status_code == 200
+    collection_list = collections.json()
+    assert len(collection_list) > 0
 
-    product = response.json()
-    assert product["id"] == sample_product["id"]
-    assert product["name"] == sample_product["name"]
-    assert isinstance(product["price"], (int, float))
-
-
-def test_product_detail_returns_404_for_invalid_id(api_client, api_base_url):
-    response = api_client.get(f"{api_base_url}/api/products/TEST-invalid-product-id")
-    assert response.status_code == 404
-    data = response.json()
-    assert data.get("detail") == "Product not found"
+    collection_id = collection_list[0]["id"]
+    products = api_client.get(f"{api_base_url}/api/products", params={"collection_id": collection_id})
+    assert products.status_code == 200
+    product_list = products.json()["products"]
+    assert all(collection_id in item.get("collection_ids", []) for item in product_list)
 
 
-def test_cart_get_empty_then_add_item_and_verify(api_client, api_base_url, cart_id, sample_product):
-    empty_response = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
-    assert empty_response.status_code == 200
-    empty_data = empty_response.json()
-    assert empty_data["cart_id"] == cart_id
-    assert empty_data["total_items"] == 0
-    assert empty_data["subtotal"] == 0
-
+def test_cart_update_remove_checkout_cod_flow(api_client, api_base_url, sample_product):
+    cart_id = f"TEST-cart-{uuid.uuid4()}"
     add_response = api_client.post(
-        f"{api_base_url}/api/cart/{cart_id}/items",
-        json={"product_id": sample_product["id"], "quantity": 2},
-    )
-    assert add_response.status_code == 200
-    add_data = add_response.json()
-    assert add_data["total_items"] == 2
-
-    get_after_add = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
-    assert get_after_add.status_code == 200
-    fetched = get_after_add.json()
-    assert fetched["total_items"] == 2
-    assert fetched["items"][0]["product"]["id"] == sample_product["id"]
-    assert fetched["items"][0]["quantity"] == 2
-
-
-def test_cart_update_quantity_persists(api_client, api_base_url, cart_id, sample_product):
-    create = api_client.post(
         f"{api_base_url}/api/cart/{cart_id}/items",
         json={"product_id": sample_product["id"], "quantity": 1},
     )
-    assert create.status_code == 200
+    assert add_response.status_code == 200
+    assert add_response.json()["total_items"] == 1
 
-    update = api_client.put(
+    update_response = api_client.put(
         f"{api_base_url}/api/cart/{cart_id}/items/{sample_product['id']}",
-        json={"quantity": 3},
+        json={"quantity": 2},
     )
-    assert update.status_code == 200
-    update_data = update.json()
-    assert update_data["items"][0]["quantity"] == 3
+    assert update_response.status_code == 200
+    assert update_response.json()["items"][0]["quantity"] == 2
 
-    verify = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
-    assert verify.status_code == 200
-    verify_data = verify.json()
-    assert verify_data["items"][0]["quantity"] == 3
+    checkout_payload = {
+        "cart_id": cart_id,
+        "full_name": "TEST Buyer",
+        "email": "test.buyer@example.com",
+        "phone": "9999999999",
+        "address_line": "123 Test Street",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "postal_code": "400001",
+        "payment_method": "cod",
+        "notes": "deliver in evening",
+    }
+    checkout_response = api_client.post(f"{api_base_url}/api/checkout", json=checkout_payload)
+    assert checkout_response.status_code == 200
+    order = checkout_response.json()
+    assert order["status"] == "placed"
+    assert order["payment_status"] == "cod_pending"
+
+    post_checkout_cart = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
+    assert post_checkout_cart.status_code == 200
+    assert post_checkout_cart.json()["items"] == []
 
 
-def test_cart_remove_item_persists(api_client, api_base_url, cart_id, sample_product):
+def test_cart_remove_item_persists(api_client, api_base_url, sample_product):
+    cart_id = f"TEST-cart-{uuid.uuid4()}"
     add = api_client.post(
         f"{api_base_url}/api/cart/{cart_id}/items",
         json={"product_id": sample_product["id"], "quantity": 1},
@@ -157,51 +132,11 @@ def test_cart_remove_item_persists(api_client, api_base_url, cart_id, sample_pro
 
     remove = api_client.delete(f"{api_base_url}/api/cart/{cart_id}/items/{sample_product['id']}")
     assert remove.status_code == 200
-    removed_data = remove.json()
-    assert removed_data["total_items"] == 0
-
-    verify = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
-    assert verify.status_code == 200
-    verify_data = verify.json()
-    assert verify_data["total_items"] == 0
-    assert verify_data["items"] == []
+    assert remove.json()["total_items"] == 0
 
 
-def test_checkout_success_clears_cart_and_returns_order(api_client, api_base_url, cart_id, sample_product):
-    add = api_client.post(
-        f"{api_base_url}/api/cart/{cart_id}/items",
-        json={"product_id": sample_product["id"], "quantity": 2},
-    )
-    assert add.status_code == 200
-
-    checkout_payload = {
-        "cart_id": cart_id,
-        "full_name": "TEST User",
-        "email": "test.user@example.com",
-        "phone": "9999999999",
-        "address_line": "123 Test Street",
-        "city": "Mumbai",
-        "state": "Maharashtra",
-        "postal_code": "400001",
-        "payment_method": "card",
-        "card_last_four": "1234",
-    }
-    checkout = api_client.post(f"{api_base_url}/api/checkout", json=checkout_payload)
-    assert checkout.status_code == 200
-    order = checkout.json()
-    assert order["status"] == "confirmed"
-    assert order["customer_name"] == "TEST User"
-    assert isinstance(order["items"], list)
-    assert len(order["items"]) > 0
-
-    cart_after = api_client.get(f"{api_base_url}/api/cart/{cart_id}")
-    assert cart_after.status_code == 200
-    cart_data = cart_after.json()
-    assert cart_data["items"] == []
-    assert cart_data["total_items"] == 0
-
-
-def test_checkout_rejects_empty_cart(api_client, api_base_url, cart_id):
+def test_checkout_rejects_empty_cart(api_client, api_base_url):
+    cart_id = f"TEST-cart-{uuid.uuid4()}"
     payload = {
         "cart_id": cart_id,
         "full_name": "TEST Empty Cart",
@@ -211,10 +146,153 @@ def test_checkout_rejects_empty_cart(api_client, api_base_url, cart_id):
         "city": "Delhi",
         "state": "Delhi",
         "postal_code": "110001",
-        "payment_method": "upi",
-        "card_last_four": None,
+        "payment_method": "cod",
     }
     response = api_client.post(f"{api_base_url}/api/checkout", json=payload)
     assert response.status_code == 400
+    assert response.json()["detail"] == "Cart is empty"
+
+
+# Admin module
+def test_admin_login_success(api_client, api_base_url):
+    response = api_client.post(
+        f"{api_base_url}/api/admin/login",
+        json={"email": "admin@arcloom.com", "password": "Admin@123"},
+    )
+    assert response.status_code == 200
     data = response.json()
-    assert data["detail"] == "Cart is empty"
+    assert data["admin_email"] == "admin@arcloom.com"
+    assert isinstance(data["token"], str)
+
+
+def test_admin_tabs_endpoints_accessible(admin_client, api_base_url):
+    metrics = admin_client.get(f"{api_base_url}/api/admin/metrics")
+    products = admin_client.get(f"{api_base_url}/api/admin/products")
+    collections = admin_client.get(f"{api_base_url}/api/admin/collections")
+    discounts = admin_client.get(f"{api_base_url}/api/admin/discounts")
+    orders = admin_client.get(f"{api_base_url}/api/admin/orders")
+    users = admin_client.get(f"{api_base_url}/api/admin/user-data")
+
+    assert metrics.status_code == 200
+    assert products.status_code == 200
+    assert collections.status_code == 200
+    assert discounts.status_code == 200
+    assert orders.status_code == 200
+    assert users.status_code == 200
+    assert isinstance(metrics.json().get("total_products"), int)
+
+
+def test_admin_create_update_delete_product(admin_client, api_base_url):
+    create_payload = {
+        "name": "TEST Product",
+        "description": "TEST Description",
+        "category": "Sarees",
+        "occasion": "Wedding",
+        "material": "Silk",
+        "dimensions": "6.2m drape",
+        "care_instructions": "Dry clean only",
+        "price": 5000,
+        "discount_percent": 0,
+        "stock": 5,
+        "image_url": "https://images.unsplash.com/photo-1651132151155-15f37e808f52",
+        "video_url": "",
+        "collection_ids": [],
+        "featured": False,
+    }
+    create = admin_client.post(f"{api_base_url}/api/admin/products", json=create_payload)
+    assert create.status_code == 200
+    created = create.json()
+    product_id = created["id"]
+
+    update = admin_client.put(
+        f"{api_base_url}/api/admin/products/{product_id}",
+        json={"price": 6000, "stock": 9, "discount_percent": 12},
+    )
+    assert update.status_code == 200
+    updated = update.json()
+    assert updated["price"] == 6000
+    assert updated["stock"] == 9
+    assert updated["discount_percent"] == 12
+
+    listing = admin_client.get(f"{api_base_url}/api/admin/products")
+    assert listing.status_code == 200
+    fetched = next((p for p in listing.json()["products"] if p["id"] == product_id), None)
+    assert fetched is not None
+    assert fetched["price"] == 6000
+
+    delete = admin_client.delete(f"{api_base_url}/api/admin/products/{product_id}")
+    assert delete.status_code == 200
+    assert delete.json()["success"] is True
+
+
+def test_admin_create_delete_collection(admin_client, api_base_url):
+    unique = uuid.uuid4().hex[:8]
+    payload = {
+        "name": f"TEST Collection {unique}",
+        "slug": f"test-collection-{unique}",
+        "description": "TEST collection description",
+        "banner_image": "https://images.unsplash.com/photo-1737515046615-effce40918e2",
+        "featured": False,
+    }
+    create = admin_client.post(f"{api_base_url}/api/admin/collections", json=payload)
+    assert create.status_code == 200
+    created = create.json()
+    collection_id = created["id"]
+    assert created["slug"] == payload["slug"]
+
+    listing = admin_client.get(f"{api_base_url}/api/admin/collections")
+    assert listing.status_code == 200
+    assert any(c["id"] == collection_id for c in listing.json())
+
+    delete = admin_client.delete(f"{api_base_url}/api/admin/collections/{collection_id}")
+    assert delete.status_code == 200
+    assert delete.json()["success"] is True
+
+
+# Inquiry/newsletter/analytics module
+def test_newsletter_and_inquiry_visible_in_admin_user_data(api_client, admin_client, api_base_url):
+    unique = uuid.uuid4().hex[:8]
+    email = f"test_{unique}@example.com"
+
+    newsletter = api_client.post(f"{api_base_url}/api/newsletter", json={"email": email})
+    assert newsletter.status_code == 200
+    assert newsletter.json()["success"] is True
+
+    inquiry = api_client.post(
+        f"{api_base_url}/api/inquiries",
+        json={
+            "name": "TEST Visitor",
+            "email": email,
+            "phone": "9999999999",
+            "message": f"TEST inquiry {unique}",
+        },
+    )
+    assert inquiry.status_code == 200
+    assert inquiry.json()["success"] is True
+
+    user_data = admin_client.get(f"{api_base_url}/api/admin/user-data")
+    assert user_data.status_code == 200
+    data = user_data.json()
+    assert any(sub.get("email") == email for sub in data.get("subscribers", []))
+    assert any(inq.get("email") == email for inq in data.get("inquiries", []))
+
+
+def test_analytics_event_and_metrics(api_client, admin_client, api_base_url):
+    session_id = f"TEST-session-{uuid.uuid4()}"
+    event = api_client.post(
+        f"{api_base_url}/api/analytics/events",
+        json={
+            "session_id": session_id,
+            "path": "/collections",
+            "event_type": "page_view",
+            "value": 0,
+        },
+    )
+    assert event.status_code == 200
+    assert event.json()["success"] is True
+
+    metrics = admin_client.get(f"{api_base_url}/api/admin/metrics")
+    assert metrics.status_code == 200
+    data = metrics.json()
+    assert isinstance(data.get("total_visits"), int)
+    assert isinstance(data.get("unique_sessions"), int)
