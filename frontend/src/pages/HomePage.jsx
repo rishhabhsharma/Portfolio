@@ -174,7 +174,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="runway-reels-section">
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F4E7CF]" data-testid="runway-reels-title">The Runway Bracket</h2>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.2em] text-[#4A0404] underline decoration-[#C5A059] underline-offset-4" data-testid="runway-reels-instagram-link">Watch on Instagram</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.2em] text-[#C5A059] underline decoration-[#C5A059] underline-offset-4" data-testid="runway-reels-instagram-link">Watch on Instagram</a>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3" data-testid="runway-reels-grid">
           {REEL_EMBED_LINKS.map((reel, index) => (
@@ -200,7 +200,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 md:px-8 md:pb-24" data-testid="court-chronicles-section">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#F4E7CF]" data-testid="court-chronicles-title">The Court Chronicles</h2>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.2em] text-[#4A0404] underline decoration-[#C5A059] underline-offset-4" data-testid="court-chronicles-instagram-link">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-xs uppercase tracking-[0.2em] text-[#C5A059] underline decoration-[#C5A059] underline-offset-4" data-testid="court-chronicles-instagram-link">
             View Instagram
           </a>
         </div>
@@ -222,7 +222,7 @@ export default function HomePage() {
             <Button className="rounded-none bg-[#4A0404] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#FDFCF8] hover:bg-[#2A0202]">Start on WhatsApp</Button>
           </a>
           <Link to="/contact" data-testid="final-inquiry-contact-link">
-            <Button variant="outline" className="rounded-none border-[#C5A059] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#4A0404] hover:bg-[#FDFCF8]">Contact Concierge</Button>
+            <Button variant="outline" className="rounded-none border-[#C5A059] bg-transparent px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#F4E7CF] hover:bg-[#2a1714]">Contact Concierge</Button>
           </Link>
         </div>
       </section>

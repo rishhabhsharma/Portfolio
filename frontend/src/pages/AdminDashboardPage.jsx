@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -33,6 +33,7 @@ export default function AdminDashboardPage() {
   const [orders, setOrders] = useState([]);
   const [userData, setUserData] = useState({ inquiries: [], subscribers: [] });
   const [loading, setLoading] = useState(true);
+  const [chartReady, setChartReady] = useState(false);
 
   const [productForm, setProductForm] = useState({
     name: "",
@@ -113,6 +114,15 @@ export default function AdminDashboardPage() {
     setToken(adminToken);
     bootstrap(adminToken);
   }, [navigate]);
+
+  useEffect(() => {
+    if (activeTab !== "overview") {
+      setChartReady(false);
+      return;
+    }
+    const timer = setTimeout(() => setChartReady(true), 150);
+    return () => clearTimeout(timer);
+  }, [activeTab]);
 
   const handleCreateProduct = async (event) => {
     event.preventDefault();
@@ -268,14 +278,20 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="h-72 border border-[#5d3a2c] bg-[#170f0f] p-3" data-testid="admin-metrics-chart-card">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <XAxis dataKey="label" stroke="#C5A059" />
-                <YAxis stroke="#C5A059" />
-                <Tooltip contentStyle={{ background: "#120b0b", border: "1px solid #5d3a2c", color: "#F4E7CF" }} />
-                <Bar dataKey="value" fill="#7a1e1e" />
-              </BarChart>
-            </ResponsiveContainer>
+            {chartReady ? (
+              <div className="h-full overflow-x-auto" data-testid="admin-chart-scroll-wrap">
+                <BarChart width={920} height={250} data={chartData}>
+                  <XAxis dataKey="label" stroke="#C5A059" />
+                  <YAxis stroke="#C5A059" />
+                  <Tooltip contentStyle={{ background: "#120b0b", border: "1px solid #5d3a2c", color: "#F4E7CF" }} />
+                  <Bar dataKey="value" fill="#7a1e1e" />
+                </BarChart>
+              </div>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-[#d8c8ae]" data-testid="admin-chart-loading-placeholder">
+                Preparing chart...
+              </div>
+            )}
           </div>
         </section>
       )}

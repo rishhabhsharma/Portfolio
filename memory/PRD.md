@@ -4,20 +4,25 @@
 1. Initial request: virtual try-on garment widget for external websites.
 2. Pivot #1: minimal silver jewellery e-commerce website.
 3. Pivot #2 (active): build a culturally rich + minimal website inspired by Instagram page `@arcloomofficial`.
+4. Pivot #3 (active): full ArcLoom e-commerce + admin CMS + built-in analytics dashboard, dark royal palette, palace parallax section.
 
 ## Active Scope (Current)
-- Website type: **Catalog with inquiry** (no checkout requirement in active scope)
-- Pages: **Home, Collections, Product Detail, Contact**
-- CTAs: **WhatsApp inquiry + Instagram DM + Contact form**
+- Website type: **Full e-commerce storefront + admin CMS**
+- Pages: **Home, Collections, Product Detail, Cart, Checkout, Order Success, Contact, Admin Login, Admin Dashboard**
+- CTAs: **WhatsApp inquiry + Instagram DM + Contact form + Add-to-cart/checkout**
 - Brand line: **“Inherited from dynasties, made for today”**
 - Inspiration direction: **Divani-inspired ultra-rich royal heritage aesthetic** (not copied)
+- Theme direction: **Dark maroon + gold + black**
+- Palace hero requirement: **large parallax palace section on scroll**
+- Payment status: **Razorpay intentionally skipped in this phase**
 
 ## Architecture Decisions
 - **Frontend:** React + React Router
-- **Backend:** FastAPI (`/api/products`, `/api/filters`, `/api/products/{id}` used actively)
+- **Backend:** FastAPI with public commerce APIs + protected admin APIs
 - **Database:** MongoDB via Motor
-- **Design System:** “Royal Sandstone” light theme, maroon-gold palette, Playfair + Lato, minimal-but-regal composition
-- **Data Source Strategy:** curated seed catalog + user-provided Instagram screenshot references
+- **Design System:** Dark royal design language (maroon/gold/black), editorial couture layouts, palace parallax visuals
+- **Admin Auth:** JWT-based admin login (seeded default credentials)
+- **Analytics Strategy:** In-app event tracking (`page_view`, `add_to_cart`, `checkout_start`, `order_placed`) stored in MongoDB
 
 ## User Personas
 - **Heritage Fashion Buyer:** Wants regal Indian drapes with premium storytelling
@@ -25,10 +30,11 @@
 - **Instagram-led Visitor:** Lands from social profile and expects visual continuity
 
 ## Core Requirements (Static)
-- Cultural storytelling with minimalist layout
+- Cultural storytelling + luxury storefront experience
 - Collection browsing with category + occasion filters
-- Detailed product page with inquiry-first conversion
-- Contact page with concierge positioning
+- Full cart + checkout + order confirmation flow
+- Admin CMS for products, pricing, discount, collections (no code changes needed)
+- Admin metrics dashboard for footfall/revenue/orders/inquiries/subscribers
 - Fully responsive UI and consistent testability with `data-testid`
 
 ## What’s Been Implemented (with dates)
@@ -57,14 +63,37 @@
 - Preserved storefront-only flow and inquiry-first conversion.
 - Completed self QA screenshots and testing-agent regression (`iteration_3.json`): frontend success rate 100%.
 
+### 2026-03-17 — Full E-commerce + Admin CMS + Analytics Build
+- Implemented full commerce-enabled frontend routes:
+  - `/cart`, `/checkout`, `/order-success`
+- Checkout now supports current phase modes: `cod` and `razorpay_pending` with clear UX notice for disabled payment integration.
+- Implemented protected admin suite:
+  - `/admin/login` (default seeded credentials)
+  - `/admin` dashboard with tabs: Overview, Products, Collections, Discounts, Orders, Users
+- Implemented admin backend APIs for:
+  - Products CRUD (create/update price-stock-discount/delete)
+  - Collections CRUD
+  - Discounts CRUD
+  - Orders + user-data retrieval
+  - Metrics aggregation (revenue, orders, visits, sessions, inquiries, subscribers)
+- Implemented data capture + analytics:
+  - Contact inquiries persisted to DB
+  - Newsletter subscriptions persisted to DB
+  - Route/event tracking persisted to DB (`page_view`, `add_to_cart`, `checkout_start`, `order_placed`)
+- Added dark royal visual overhaul and palace parallax section on Home.
+- QA status:
+  - Lint clean (backend + frontend)
+  - Manual curl + screenshot flows passed
+  - Testing agent regression passed (`iteration_4.json`) with minor issues fixed afterward.
+
 ## Prioritized Backlog
 ### P0 (Critical)
-- Add CMS/admin controls for easy product and image updates by non-technical team
-- Persist contact inquiries to backend (currently toast-only on frontend)
+- Integrate real Razorpay payment order creation + signature verification + webhook handling
+- Add role-based admin access (owner vs catalog manager)
 
 ### P1 (Important)
-- Add lookbook/reel embedding section tied to Instagram posting cadence
-- Add product variant support (size, color, blouse customization notes)
+- Add product variant matrix (size/color/customization) and inventory per variant
+- Add order status update workflow (processing, shipped, delivered)
 
 ### P2 (Enhancement)
 - Add appointment booking for bridal consultations
@@ -72,10 +101,9 @@
 - Add editorial blog (“Dynasty Diaries”) for SEO and storytelling
 
 ## Features Remaining & Next Tasks List
-1. Wire contact form submissions to backend + database
-2. Add lightweight admin editing for catalog records
-3. Add curated “by event” landing modules (Mehendi, Sangeet, Reception)
-4. Improve image pipeline (optimized assets, optional CDN)
-5. Add structured SEO metadata for social sharing and search visibility
-6. Optional next phase: enable full ecommerce (cart + checkout + payments) when user re-confirms
+1. Activate Razorpay live integration (currently intentionally disabled per user choice)
+2. Add media upload pipeline (direct image/video upload instead of URL-only)
+3. Add advanced analytics cards (conversion rate, top products by revenue, repeat customer signal)
+4. Improve image/video optimization and lazy-loading strategy for performance
+5. Add structured SEO metadata + social share cards for collection pages
 
